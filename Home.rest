@@ -1,9 +1,12 @@
+Home
+====
+
 The Route Maps Project contains the source code for a collection of online maps showing waymarked trails of different kinds. Currently, there are four maps: `hiking map`_, `cycling map`_, `mountain biking map`_, `skating map`_.
 
 All these maps share a common code base which is available via git.
 
 Requirements
-============
+------------
 
 In order to install the routes maps locally you need
 
@@ -19,14 +22,14 @@ In order to install the routes maps locally you need
   * localeurl
 
 Translation Help Wanted
-=======================
+-----------------------
 
 If you want to help translating the project, check the `translation page`_ and/or contact lonvia@denofr.de.
 
 .. _`translation page`: translation
 
 Copyright
-=========
+---------
 
 All source code is available under a GPL license. 
 
