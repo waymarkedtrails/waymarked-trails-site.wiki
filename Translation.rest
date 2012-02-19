@@ -5,12 +5,12 @@ This page describes shortly how to add a new language for the route map web page
 
 There are two parts to be translated. The first part is the web interface. This part consists of one GNU gettext .po file. This part is mandatory in order to enable the new language for the web pages. The second part are the help pages, which are contained in a set of .rst files.
 
-Getting the Necessary Files
+Getting the necessary files
 ---------------------------
 
 There are two ways to create the new language files. You can check out the project from git and add the translation or get the English file set and translate it.
 
-Getting the Files from GIT
+Getting the files from GIT
 ++++++++++++++++++++++++++
 
 This is the recommended way to add a translation. First check out the project from git:
@@ -45,7 +45,7 @@ The help files are located in *multiroutemap/django/helppages*. Make a copy of t
 
 Once you made the necessary changes to the new files, send a pull request or a patch.
 
-Getting Template language files
+Getting template language files
 +++++++++++++++++++++++++++++++
 
 You can also get the set of necessary files here: http://dev.lonvia.de/misc/routemaps_translation.zip
@@ -57,17 +57,17 @@ It contains:
 
 Translate the files as described below, repack them and send them to lonvia@denofr.de.
 
-Translating the Files
+Translating the files
 ---------------------
 
-Web Interface
+Web interface
 +++++++++++++
 
 .po files are a collection of message strings that need to be translated. You'll find the original English term next to '''msgid''' and should add the translation under '''msgstr'''. This can either be done with a text editor or one of the special po editors. For more information check out the `GNU gettext manual`_.
 
 .. _`GNU gettext manual`: http://www.gnu.org/software/gettext/manual/gettext.html#Editing
 
-Help Pages
+Help pages
 ++++++++++
 
 The help pages are in ReStructured Text format. For an overview of the format, have a look at the `Quick Reference`_. Normally, you should be fine if you just follow the English example. Don't forget to adapt the OSM wiki links if a translation is available, if there is none, just leave the English link and add a hint that the link leads to an English site.
