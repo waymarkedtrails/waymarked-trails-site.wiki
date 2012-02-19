@@ -48,14 +48,14 @@ Once you made the necessary changes to the new files, send a pull request or a p
 Getting Template language files
 +++++++++++++++++++++++++++++++
 
-You can also get the set of necessary files here: `http://dev.lonvia.de/misc/routemaps_translation.zip`_
+You can also get the set of necessary files here: http://dev.lonvia.de/misc/routemaps_translation.zip
 
 It contains:
 
- * `django.po` - the translation for the web interface
- * `*.en.rst`  - the help pages
+* `django.po` - the translation for the web interface
+* `*.en.rst`  - the help pages
 
-Translate the files as described below, repack them and send them to [lonvia@denofr.de].
+Translate the files as described below, repack them and send them to lonvia@denofr.de.
 
 Translating the Files
 ---------------------
@@ -65,7 +65,7 @@ Web Interface
 
 .po files are a collection of message strings that need to be translated. You'll find the original English term next to '''msgid''' and should add the translation under '''msgstr'''. This can either be done with a text editor or one of the special po editors. For more information check out the `GNU gettext manual`_.
 
-.. `GNU getttext manual`: http://www.gnu.org/software/gettext/manual/gettext.html#Editing
+.. _`GNU gettext manual`: http://www.gnu.org/software/gettext/manual/gettext.html#Editing
 
 Help Pages
 ++++++++++
@@ -75,6 +75,7 @@ The help pages are in ReStructured Text format. For an overview of the format, h
 One speciality are the chapter heads in the file. They look like this:
 
 ..
+
   .. subpage:: <pageid> <page title>
 
 
