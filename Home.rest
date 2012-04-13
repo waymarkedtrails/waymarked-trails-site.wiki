@@ -1,7 +1,7 @@
 Home
 ====
 
-The Route Maps Project contains the source code for a collection of online maps showing waymarked trails of different kinds. Currently, there are four maps: `hiking map`_, `cycling map`_, `mountain biking map`_, `skating map`_.
+The Waymarked Trails project contains the source code for a collection of online maps showing waymarked trails of different kinds. Currently, there are four maps: `hiking map`_, `cycling map`_, `mountain biking map`_, `skating map`_.
 
 All these maps share a common code base which is available via git.
 
@@ -25,7 +25,7 @@ Translation Help Wanted
 
 If you want to help translating the project, check the `translation page`_ and/or contact lonvia@denofr.de.
 
-_`translation page`: Translation
+.. _`translation page`: https://github.com/lonvia/waymarked-trails-site/wiki/Translation
 
 Copyright
 ---------
