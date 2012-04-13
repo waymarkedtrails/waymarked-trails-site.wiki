@@ -11,22 +11,21 @@ Requirements
 In order to install the routes maps locally you need
 
 * for building the database
-
   * `osgende framework`_
   * Mapnik (a recent trunk version, with the `placement hack`_)
   * Python-Magick
 
 * for running the website
-
   * Django (>=1.2.3)
-  * localeurl
+  * django-localeurl
+  * python-markdown
 
 Translation Help Wanted
 -----------------------
 
 If you want to help translating the project, check the `translation page`_ and/or contact lonvia@denofr.de.
 
-.. _`translation page`: Translation
+_`translation page`: Translation
 
 Copyright
 ---------
