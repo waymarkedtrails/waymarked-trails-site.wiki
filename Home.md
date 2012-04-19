@@ -11,26 +11,23 @@ Requirements
 In order to install the routes maps locally you need:
 
 * for building the database:
-  - osgende framework
-  - Mapnik (a recent trunk version, with the placement hack)
+  - [osgende framework](http://github.com/lonvia/osgende)
+  - Mapnik (a recent trunk version, with [the placement hack](http://dev.lonvia.de/misc/placement_hack.diff))
   - Python-Magick 
 
 * for running the website
- - Django (>=1.2.3) 
+ - Django (>=1.3) 
  - django-localeurl 
  - python-markdown 
 
 Translation Help Wanted
 -----------------------
 
-If you want to help translating the project, check the [translation page](https://github.com/lonvia/waymarked-trails-site/wiki/Translation) and/or contact lonvia@denofr.de.
+If you want to help translating the project, check the [translation page](https://github.com/lonvia/waymarked-trails-site/wiki/Translation) and/or contact [lonvia@denofr.de](mailto:lonvia@denofr.de).
 
 Copyright
 ---------
 
 All source code is available under a GPL license. 
 
-The style file, HTML pages (except javascript) and images, are public domain ''where they are my own work''. Attribution would be appreciated but is not necessary. See READMEs in the subdirectories for details.
-
-.. _`osgende framework`: http://github.com/lonvia/osgende
-.. _`placement hack`: http://dev.lonvia.de/misc/placement_hack.diff
+The style file, HTML pages (except javascript) and images, are public domain ''where they are the work of Sarah Hoffman''. Attribution would be appreciated but is not necessary. See READMEs in the subdirectories for details.
