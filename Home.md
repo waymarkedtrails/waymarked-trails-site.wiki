@@ -8,7 +8,7 @@ All these maps share a common code base which is available via git.
 Requirements
 ------------
 
-In order to install the routes maps locally you need:
+In order to install the route maps locally you need:
 
 * for building the database:
   - [osgende framework](http://github.com/lonvia/osgende)
@@ -23,7 +23,7 @@ In order to install the routes maps locally you need:
 Translation Help Wanted
 -----------------------
 
-If you want to help translating the project, check the [translation page](https://github.com/lonvia/waymarked-trails-site/wiki/Translation) and/or contact [lonvia@denofr.de](mailto:lonvia@denofr.de).
+If you want to help translating the project, check the [translation page at Translatewiki](http://translatewiki.net/wiki/Translating:Waymarked_Trails) and/or contact [lonvia@denofr.de](mailto:lonvia@denofr.de).
 
 Copyright
 ---------
