@@ -1,4 +1,14 @@
 Translation is handled by Translatewiki, if you'd like to help translating, please check [the translation page there](http://translatewiki.net/wiki/Translating:Waymarked_Trails).
 
+Internationalisation is handled by django, and translations for all interface messages are stored in gettext PO files found in LC_MESSAGES in django/locale/[language code]. There are some special cases in locale:
+
+- The 'xx' locale is not a translation, but a translation template, in place of a normal .pot-file (PO Template). It is the only .po file that should have a '#, fuzzy' marker before the header entry.
+- The 'qqq' locale is not a translation, but contains comments and message documentation from the translatewiki community.
+- 'no' is a pointer to 'nb' because it is 'unspecified Norwegian', usually used in place of 'nb'.
+
 Amir, Siebrand and Nike of Translatewiki have commit access to Waymarked Trails and will commit new translations every other week or so. After committing a few steps need to be taken to finalize the integration of the translations:
-1. Add the language LANGUAGES in django/src/routemap/common/settings.py
+
+1. Add the language to LANGUAGES in django/src/routemap/common/settings.py. Language codes and self-names are available [from Wikimedia](https://gerrit.wikimedia.org/r/gitweb?p=mediawiki/core.git;a=blob;f=languages/Names.php;hb=HEAD), and should be found in the header for the .po-file of the new language.
+2. Check that the language is enable in /usr/lib/python2.6/dist-packages/django/conf/global_settings.py or add it.
+3. Compile messages with `django-admin compilemessages`.
+4. Commit changes.
