@@ -5,6 +5,11 @@ The Waymarked Trails project contains the source code for a collection of online
 
 All these maps share a common code base which is available via git.
 
+Documentation
+------------
+
+- [Translation / internationalisation](Translation)
+
 Requirements
 ------------
 
