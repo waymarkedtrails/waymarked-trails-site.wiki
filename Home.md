@@ -8,7 +8,7 @@ All these maps share a common code base which is available via git.
 Documentation
 ------------
 
-- [Translation / internationalisation](https://github.com/lonvia/waymarked-trails-site/wiki/Translation)
+- [[Translation]]
 
 Requirements
 ------------
