@@ -8,7 +8,7 @@ Internationalisation is handled by django, and translations for all interface me
 
 Amir, Siebrand and Nike of Translatewiki have commit access to Waymarked Trails and will commit new translations every other week or so. After committing a few steps need to be taken to finalize the integration of the translations:
 
-1. Add the language to LANGUAGES in django/src/routemap/common/settings.py. Language codes and self-names are available [from Wikimedia](https://gerrit.wikimedia.org/r/gitweb?p=mediawiki/core.git;a=blob;f=languages/Names.php;hb=HEAD), and should be found in the header for the .po-file of the new language.
+1. Add new languages to LANGUAGES in django/src/routemap/common/settings.py. Language codes and self-names are available [from Wikimedia](https://gerrit.wikimedia.org/r/gitweb?p=mediawiki/core.git;a=blob;f=languages/Names.php;hb=HEAD), and should be found in the header for the .po-file of the new language.
 2. Check that the language is enable in /usr/lib/python2.6/dist-packages/django/conf/global_settings.py or add it.
 3. Compile messages with `django-admin compilemessages`.
 4. Commit changes.
