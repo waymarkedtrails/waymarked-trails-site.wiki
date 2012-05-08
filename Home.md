@@ -19,7 +19,7 @@ In order to install the route maps locally you need:
 * python-psycopg2 >= 2.4
 * for building the database:
   - Mapnik (a recent trunk version, with [the placement hack](http://dev.lonvia.de/misc/placement_hack.diff))
-  - Python-Magick 
+  - python-cairo
 
 * for running the website
  - Django (>=1.3) 
