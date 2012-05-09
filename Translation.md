@@ -1,5 +1,7 @@
 Translation is handled by Translatewiki, if you'd like to help translating, please check [the translation page there](http://translatewiki.net/wiki/Translating:Waymarked_Trails).
 
+Translatewiki is using MediaWiki with [the "Translate" extension](http://www.mediawiki.org/wiki/Extension:Translate). Configuration for Waymarked Trails is [kept together with OpenStreetMap configurations in the Wikimedia SVN repositories](http://svn.wikimedia.org/viewvc/mediawiki/trunk/translatewiki/OpenStreetMap/).
+
 Internationalisation is handled by django, and translations for all interface messages are stored in gettext PO files found in LC_MESSAGES in django/locale/[language code]. There are some special cases in locale:
 
 - The 'xx' locale is not a translation, but a translation template, in place of a normal .pot-file (PO Template). It is the only .po file that should have a '#, fuzzy' marker before the header entry.
