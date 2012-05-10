@@ -4,7 +4,7 @@ Translatewiki is using MediaWiki with [the "Translate" extension](http://www.med
 
 Internationalisation is handled by django, and translations for all interface messages are stored in gettext PO files found in LC_MESSAGES in django/locale/[language code]. There are some special cases in locale:
 
-- The 'xx' locale is not a translation, but a translation template, in place of a normal .pot-file (PO Template). It is the only .po file that should have a '#, fuzzy' marker before the header entry.
+- The 'qot' locale is not a translation, but a translation template, in place of a normal .pot-file (PO Template). It is the only .po file that should have a '#, fuzzy' marker before the header entry.
 - The 'qqq' locale is not a translation, but contains comments and message documentation from the translatewiki community.
 - 'no' is a pointer to 'nb' because it is 'unspecified Norwegian', usually used in place of 'nb'.
 
