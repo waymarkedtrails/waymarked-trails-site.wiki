@@ -8,7 +8,8 @@ All these maps share a common code base which is available via git.
 Documentation
 ------------
 
-- [[Translation]]
+* [[Translation]]
+* [[Installation]]
 
 Requirements
 ------------
@@ -17,11 +18,11 @@ In order to install the route maps locally you need:
 * Python >= 2.6
 * [osgende framework](http://github.com/lonvia/osgende)
 * python-psycopg2 >= 2.4
-* for building the database:
+* to build the database:
   - Mapnik (a recent trunk version, with [the placement hack](http://dev.lonvia.de/misc/placement_hack.diff))
   - python-cairo
 
-* for running the website
+* to run the website
  - Django (>=1.3) 
  - django-localeurl 
  - python-markdown 
