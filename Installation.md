@@ -1,0 +1,288 @@
+Waymarked Trails (WT) is a web application built on mostly standard UNIX
+server applications (Linux, Apache, PostgreSQL, Python, Django), and made to
+run on the latest stable [Debian](http://www.debian.org/) release (6.0, or
+"Squeeze" in May 2012). This guide should be pretty thorough, and is based on
+an installation on Debian 6 on the cheapest [Linode](http://www.linode.com/)
+instance available (512 MB RAM in May 2012).
+
+Most commands provided in the following will have to be done as a super user,
+which you can do by prefixing your commands with ‘sudo ’, or by changing to
+the superuser with ‘sudo su’. You should also update your repository
+information before starting installation with ‘apt-get update’. Some values
+need to be customised by you, these have been wrapped with square brackets, f.
+ex: [mydomain.com] (beware that there are also commands where the brackets are
+part of the command and need to be preserved).
+
+# To run the website
+
+While you will usually set up your own database with
+[osgende](https://github.com/lonvia/osgende), this installation manual doesn’t
+go that far yet (FIXME). Instead we import a ready-made database, fake the update
+timestamp, and import the necessary symbols.
+
+## General Debian/server setup
+
+  1. [Linode getting started](http://library.linode.com/getting-started)
+  2. [Debian Linode security stack script](http://www.linode.com/stackscripts/view/?StackScriptID=165)
+  3. [Debian security guide](http://www.debian.org/doc/manuals/securing-debian-howto)
+  4. [Set up firewall](http://wiki.debian.org/iptables)
+  5. [Django, Apache and mod_wsgi on Debian 6 (Squeeze)](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze)
+
+## Apache
+
+See [Apache 2 webserver on Debian 6](http://library.linode.com/web-
+servers/apache/installation/debian-6-squeeze) for basic Apache setup.
+
+WT provides apache configuration files, but can be used with other web servers
+supported by Django (for example Nginx), and tested with the Python testing
+web server. Apache with python and
+[mod_wsgi](https://docs.djangoproject.com/en/1.4/topics/install/#install-
+apache-and-mod-wsgi) support will be used in this guide.
+
+Install Apache and support packages:
+
+    apt-get install apache2 libapache2-mod-python libapache2-mod-wsgi
+
+Linode users can tune Apache according to [“Hosting a Website” linode
+guide](http://library.linode.com/hosting-website#sph_optimizing-apache-
+for-a-linode-512).
+
+## Git
+
+WT [can be download as a tarball from Github](https://github.com/lonvia
+/waymarked-trails-site/downloads). However, to keep the software up to date,
+and/or contribute to it, git is recommended.
+
+Install git:
+
+    apt-get install git
+
+The [Github guide](http://help.github.com/linux-set-up-git/#_set_up_ssh_keys)
+is good for setting up git. Do the “Set up SSH keys” and “Set up your info”
+parts. You only need to install ‘git’, no other packages are needed. You might
+also want to go on and make a fork of [Waymarked
+Trails](https://github.com/lonvia/waymarked-trails-site) where you work on
+your changes, the github guide will guide you through it.
+
+## Django
+
+### Python
+
+Python is the scripting language used to run Django. The base Python package
+will already be installed, but we need the ‘pip’ tool to install the latest
+Django version, and some extras needed further on.
+
+Install required python tools:
+
+    apt-get install python-pip python-docutils python-dev
+
+(‘python-docutils’ is for FIXME, ‘python-dev’ is need by psycopg2 to be installed later on).
+
+### Django
+
+Django is the web framework used for serving the web pages. The Debian 6
+repositories doesn’t have the latest required version of Django (1.3), and so
+we have to use pip. We also need Markdown for an easy-to-write, easy-to-read
+lightweight markup language used in Django to format text and make links, and
+[django-localeurl](http://pypi.python.org/pypi/django-localeurl) which enables
+simple URLs per locale, such as hiking.lonvia.de/ru.
+
+Install Django with utilities:
+
+    pip install Django django-localeurl markdown
+
+## PostgreSQL and add-ons
+
+PostgreSQL is the database used by Django to serve information about the routes. The
+database is fed by data from OpenStreetMap which is processed with osgende.
+
+Install PostgreSQL:
+
+    apt-get install postgresql libgeos-3.2.0 libgeos-c1 libgeos-dev postgis postgresql-8.4-postgis postgresql-contrib-8.4 libpq-dev
+
+(Most of the extra packages are needed to make PostgreSQL "geoaware" and/or are requirements for software to be installed.)
+
+Install latest psycopg2:
+
+    pip install psycopg2
+
+[Update paths to all system
+libraries](http://stackoverflow.com/questions/6850500/postgis-installation-
+type-geometry-does-not-exist):
+
+    ldconfig
+
+## Set up databases
+
+Create super users for PostgreSQL, including [you]r user:
+
+    sudo su postgres
+    createuser -s osm
+    createuser -s [you]
+    exit
+
+Allow yourself to access the DB as osm by adding the following lines to
+‘/etc/postgresql/8.4/main/pg_hba.conf’:
+
+    local    all    osm                    trust
+    host     all    osm    127.0.0.1/32    trust
+
+Restart PostgreSQL to take into account access changes:
+
+    sudo /etc/init.d/postgresql restart
+
+Create planet database:
+
+    createdb -U osm planet
+
+[Create language pspgsql in the database](http://archives.postgresql.org
+/pgsql-sql/2003-05/msg00465.php):
+
+    createlang plpgsql planet
+
+### Run SQL scripts on planet database
+
+Because of ON_ERROR_STOP=1 these commands will abort as soon as there is an
+error (which there will hopefully not be). If you do something wrong here you
+can drop the planet database (`dropdb planet`) and start over again at createdb...
+
+postgis.sql:
+
+    psql -v ON_ERROR_STOP=1 -U osm -d planet -f /usr/share/postgresql/8.4/contrib/postgis-1.5/postgis.sql
+
+spatial_ref_sys.sql:
+
+    psql -v ON_ERROR_STOP=1 -U osm -d planet -f /usr/share/postgresql/8.4/contrib/postgis-1.5/spatial_ref_sys.sql
+
+hstore.sql:
+
+    psql -v ON_ERROR_STOP=1 -U osm -d planet -f /usr/share/postgresql/8.4/contrib/hstore.sql
+
+FIXME: Can the above be merged into one command?
+
+### Import databases
+
+Download the database dumps:
+
+    wget -O hiking.dump http://dev.lonvia.de/misc/hiking_120414.dump
+    wget -O planet.dump http://dev.lonvia.de/misc/planet_120414.dump
+
+Import hiking.dump:
+
+    pg_restore -U osm -d planet hiking.dump
+
+Import planet.dump:
+
+    pg_restore -U osm -d planet planet.dump
+
+## Install osgende
+
+Install dependency shapely:
+
+    apt-get install python-shapely
+
+Install osgende:
+
+    wget -O osgende.tar.gz https://github.com/lonvia/osgende/tarball/master
+    pip install osgende.tar.tz
+
+## Install Waymarked Trails
+
+Prepare installation directory:
+
+    mkdir /srv/www
+
+[We use `/srv` because it is independent of the package
+manager](http://www.eyrie.org/~eagle/notes/debian/server.html). Another common
+alternative is `/var/www`.
+
+Give apache access to the web server directory:
+
+    sudo chown -R www-data.www-data www
+
+You might want to follow [these
+instructions](http://serverfault.com/a/65416/118270) for a good scheme for
+permissions, using pam-umask and [these
+intructions](http://wiki.debian.org/DebianDesktopHowTo) for the umask part. If
+you do not follow the permissions scheme you will most likely have to change
+ownership on the git repository to be downloaded in the next step.
+
+Download code (use your fork, if you made one):
+
+    git clone [git@github.com](mailto:git@github.com):lonvia/waymarked-trails-site.git
+
+Rename your repository / site directory:
+
+    mv waymarked-trails-site [mydomain.com]
+
+Set up git to ignore file permission changes:
+
+    git config core.filemode false
+
+If you’ve installed from your fork, you can add remote (“lonvia") for the main
+repository, so:
+
+    git remote add lonvia git@github.com:lonvia/waymarked-trails-site.git
+
+You should look through and edit `django/src/routemap/common/settings.py` and
+the settings files for those route categories that you are going to use.
+Although the [secret key](https://docs.djangoproject.com/en/1.4/ref/settings
+/#secret-key) is only needed when the admin interface is enabled, django
+will complain, and you might need it in the future. You may generate a random
+40 character string like so:
+
+    < /dev/urandom tr -dc [:graph:] | head -c40
+
+### Write fake update date
+
+Normally the correct update date is written by the script that extracts data
+from OSM, but as that part isn't covered by this guide yet, we make a fake date stamp:
+
+    echo 2011-12-12T12:12:12Z > /srv/www/[mydomain.com]/last_update
+
+### Import hiking symbols
+
+    sudo apt-get install bzip2
+    cd /srv/www/[mydomain.com]/static
+    rm -rf hikingsyms/
+    wget http://dev.lonvia.de/misc/hiking_symbols.tar.bz2
+    tar xjf hiking_symbols.tar.bz2
+    rm hiking_symbols.tar.bz2
+
+### Set up apache
+
+You need to configure Apache for your site, the more common way is to set up a
+Virtual Environment. Base your configuration on the “[Django, Apache, mod_wsgi
+guide](http://library.linode.com/frameworks/django-apache-mod-
+wsgi/debian-6-squeeze)” and be sure to use the following line where you call
+upon the apache settings distributed with WT:
+
+    WSGIScriptAlias / /srv/www/[mydomain.com]/django/apache/django_hiking.wsgi
+
+The default WT configuration assumes that each route category (hiking,
+cycling, etc.) has their own domain (hiking.lonvia.de, cycling.lonvia.de,
+etc.), and thus you’d need to set up a virtual environment for each category.
+
+Disable default config:
+
+    a2dissite default
+
+Enable your virtual environment config:
+
+    a2ensite [mydomain.com]
+
+# Run your site!
+
+If everything is set up correctly you should now be able to test your setup
+with the Django built in web server on port 8000:
+
+    PYTHONPATH=/srv/www/[mydomain.com]/django/src:/srv/www/[mydomain.com]/django/contrib django-admin.py runserver --settings=routemap.hiking.settings 0.0.0.0:8000
+
+The built in webserver will take into account changes you do to the code
+immediately, and you should be able to run it without being root.
+
+Your regular Apache setup should also be working by now:
+
+    /etc/init.d/apache2 reload (or ‘start’, if it was off).
+
+Congratulations!
