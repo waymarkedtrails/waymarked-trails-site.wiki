@@ -5,8 +5,8 @@ run on the latest stable [Debian](http://www.debian.org/) release (6.0, or
 an installation on Debian 6 on the cheapest [Linode](http://www.linode.com/)
 instance available (512 MB RAM in May 2012).
 
-Most commands provided in the following will have to be done as a super user,
-which you can do by prefixing your commands with ‘sudo ’, or by changing to
+Most commands provided in the following will have to be done as a super user.
+You become super user by prefixing your commands with ‘sudo ’, or by changing to
 the superuser with ‘sudo su’. You should also update your repository
 information before starting installation with ‘apt-get update’. Some values
 need to be customised by you, these have been wrapped with square brackets, f.
@@ -232,6 +232,15 @@ will complain, and you might need it in the future. You may generate a random
 40 character string like so:
 
     < /dev/urandom tr -dc [:graph:] | head -c40
+
+### Compile locales
+
+The git repository of WT does not contain the compiled locales necessary for interantionalisation to work (see [[Translation]]), but you can compile them so:
+
+    cd django
+    django-admin compilemessages
+
+If you add the above lines to `.git/hooks/post-merge` the locales will automatically compile on after a merge. Compiled locale files are ignored in .gitignore, so you need not worry about them if you want to push changes in git.
 
 ### Write fake update date
 
