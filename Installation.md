@@ -235,7 +235,11 @@ will complain, and you might need it in the future. You may generate a random
 
 ### Compile locales
 
-The git repository of WT does not contain the compiled locales necessary for interantionalisation to work (see [[Translation]]), but you can compile them so:
+The git repository of WT does not contain the compiled locales necessary for internationalisation to work (see [[Translation]]). To compile them you will need the gettext package:
+
+    apt-get install gettext
+
+and after installing it, you can compile the locales so:
 
     cd django
     django-admin compilemessages
