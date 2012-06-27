@@ -240,7 +240,7 @@ The git repository of WT does not contain the compiled locales necessary for int
     cd django
     django-admin compilemessages
 
-If you add the above lines to `.git/hooks/post-merge` the locales will automatically compile on after a merge. Compiled locale files are ignored in .gitignore, so you need not worry about them if you want to push changes in git.
+If you add the above lines to `.git/hooks/post-merge` the locales will automatically compile after a merge. Compiled locale files are ignored in .gitignore, so you need not worry about them if you want to push changes in git.
 
 ### Write fake update date
 
