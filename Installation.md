@@ -74,9 +74,9 @@ Django version, and some extras needed further on.
 
 Install required python tools:
 
-    apt-get install python-pip python-docutils python-dev
+    apt-get install python-pip python-docutils python-dev python-yaml
 
-(‘python-docutils’ is for FIXME, ‘python-dev’ is need by psycopg2 to be installed later on).
+(‘python-dev’ is need by psycopg2 to be installed later on, python-yaml is used for the help pages).
 
 ### Django
 
