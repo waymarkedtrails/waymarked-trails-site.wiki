@@ -3,7 +3,7 @@ server applications (Linux, Apache, PostgreSQL, Python, Django), and made to
 run on the latest stable [Debian](http://www.debian.org/) release (6.0, or
 "Squeeze" in May 2012). This guide should be pretty thorough, and is based on
 an installation on Debian 6 on the cheapest [Linode](http://www.linode.com/)
-instance available (512 MB RAM in May 2012).
+instance available (512 MB RAM as of May 2012).
 
 Most commands provided in the following will have to be done as a super user.
 You become super user by prefixing your commands with ‘sudo ’, or by changing to
