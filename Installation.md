@@ -242,7 +242,7 @@ The git repository of WT does not contain the compiled locales necessary for int
 and after installing it, you can compile the locales so:
 
     cd django
-    django-admin compilemessages
+    django-admin.py compilemessages
 
 If you add the above lines to `.git/hooks/post-merge` the locales will automatically compile after a merge. Compiled locale files are ignored in .gitignore, so you need not worry about them if you want to push changes in git.
 
