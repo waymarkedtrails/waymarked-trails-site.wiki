@@ -184,7 +184,7 @@ Install dependency shapely:
 Install osgende:
 
     wget -O osgende.tar.gz https://github.com/lonvia/osgende/tarball/master
-    pip install osgende.tar.tz
+    pip install osgende.tar.gz
 
 ## Install Waymarked Trails
 
