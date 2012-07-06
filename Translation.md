@@ -15,5 +15,4 @@ Amir, Siebrand and Nike of Translatewiki have commit access to Waymarked Trails 
 
 1. Add new languages to LANGUAGES in django/src/routemap/common/settings.py. Language codes and self-names are available [from Wikimedia](https://gerrit.wikimedia.org/r/gitweb?p=mediawiki/core.git;a=blob;f=languages/Names.php;hb=HEAD), and should be found in the header of the .po-file of the new language.
 2. Check that the language is enabled in /usr/lib/python2.6/dist-packages/django/conf/global_settings.py or add it.
-3. Compile messages with `django-admin compilemessages`.
-4. Commit and push changes.
+3. Commit and push changes.
