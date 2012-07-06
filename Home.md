@@ -8,8 +8,8 @@ All these maps share a common code base which is available via git.
 Documentation
 ------------
 
-* [[Translation]]
 * [[Installation]]
+* [[Translation]]
 
 Requirements
 ------------
