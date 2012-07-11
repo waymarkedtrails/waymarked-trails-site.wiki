@@ -219,10 +219,10 @@ Set up git to ignore file permission changes:
 
     git config core.filemode false
 
-If you’ve installed from your fork, you can add remote (“lonvia") for the main
+If you’ve installed from your fork, you can add remote (“upstream") for the main
 repository, so:
 
-    git remote add lonvia git@github.com:lonvia/waymarked-trails-site.git
+    git remote add upstream git@github.com:lonvia/waymarked-trails-site.git
 
 You should look through and edit `django/src/routemap/common/settings.py` and
 the settings files for those route categories that you are going to use.
