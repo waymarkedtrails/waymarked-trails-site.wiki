@@ -177,9 +177,9 @@ Import planet.dump:
 
 ## Install osgende
 
-Install dependency shapely:
+Install dependencies:
 
-    apt-get install python-shapely
+    apt-get install python-shapely python-numpy
 
 Install osgende:
 
