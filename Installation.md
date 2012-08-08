@@ -6,11 +6,11 @@ an installation on Debian 6 on the cheapest [Linode](http://www.linode.com/)
 instance available (512 MB RAM as of May 2012).
 
 Most commands provided in the following will have to be done as a super user.
-You become super user by prefixing your commands with ‘sudo ’, or by changing to
-the superuser with ‘sudo su’. You should also update your repository
-information before starting installation with ‘apt-get update’. Some values
+You become super user by prefixing your commands with `sudo `, or by changing to
+the superuser with `sudo su`. You should also update your repository
+information before starting installation with `apt-get update`. Some values
 need to be customised by you, these have been wrapped with square brackets, f.
-ex: [mydomain.com] (beware that there are also commands where the brackets are
+ex: `[mydomain.com]` (beware that there are also commands where the brackets are
 part of the command and need to be preserved).
 
 # To run the website
