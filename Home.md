@@ -1,7 +1,7 @@
 Home
 ====
 
-The Waymarked Trails project contains the source code for a collection of online maps showing waymarked trails of different kinds. Currently, there are four maps: [hiking](http://hiking.lonvia.de), [cycling](http://cycling.lonvia.de), [mountain biking](http://mtb.lonvia.de), [inline skating](http://skating.lonvia.de).
+The Waymarked Trails project contains the source code for a collection of online maps showing waymarked trails of different kinds. Currently, there are four maps: [hiking](http://hiking.waymarkedtrails.org), [cycling](http://cycling.waymarkedtrails.org), [mountain biking](http://mtb.waymarkedtrails.org), [inline skating](http://skating.waymarkedtrails.org).
 
 All these maps share a common code base which is available via git.
 
