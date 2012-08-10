@@ -19,7 +19,7 @@ In order to install the route maps locally you need:
 * [osgende framework](http://github.com/lonvia/osgende)
 * python-psycopg2 >= 2.4
 * to build the database:
-  - Mapnik (modified version at http://github.com/lonvia/mapnik)
+  - [lonvia's Mapnik](http://github.com/lonvia/mapnik)
   - python-cairo
   - python-gtk (for pango)
 
