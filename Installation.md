@@ -28,25 +28,6 @@ timestamp, and import the necessary symbols.
   4. [Set up firewall](http://wiki.debian.org/iptables)
   5. [Django, Apache and mod_wsgi on Debian 6 (Squeeze)](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze)
 
-## Apache
-
-See [Apache 2 webserver on Debian 6](http://library.linode.com/web-
-servers/apache/installation/debian-6-squeeze) for basic Apache setup.
-
-WT provides apache configuration files, but can be used with other web servers
-supported by Django (for example Nginx), and tested with the Python testing
-web server. Apache with python and
-[mod_wsgi](https://docs.djangoproject.com/en/1.4/topics/install/#install-
-apache-and-mod-wsgi) support will be used in this guide.
-
-Install Apache and support packages:
-
-    apt-get install apache2 libapache2-mod-python libapache2-mod-wsgi
-
-Linode users can tune Apache according to [“Hosting a Website” linode
-guide](http://library.linode.com/hosting-website#sph_optimizing-apache-
-for-a-linode-512).
-
 ## Git
 
 WT [can be download as a tarball from Github](https://github.com/lonvia
@@ -64,7 +45,7 @@ also want to go on and make a fork of [Waymarked
 Trails](https://github.com/lonvia/waymarked-trails-site) where you work on
 your changes, the github guide will guide you through it.
 
-## Django
+## Python and Django
 
 ### Python
 
@@ -93,8 +74,11 @@ Install Django with utilities:
 
 ## PostgreSQL and add-ons
 
-PostgreSQL is the database used by Django to serve information about the routes. The
-database is fed by data from OpenStreetMap which is processed with osgende.
+PostgreSQL is the database used to serve information about the routes and render
+overlay tiles. The database is fed by data from OpenStreetMap which is processed
+with osgende.
+
+### Install PostgreSQL
 
 Install PostgreSQL:
 
@@ -112,7 +96,7 @@ type-geometry-does-not-exist):
 
     ldconfig
 
-## Set up databases
+### Set up databases
 
 Create super users for PostgreSQL, including [you]r user:
 
@@ -188,6 +172,9 @@ Install osgende:
 
 ## Install Waymarked Trails
 
+Now we have prepared all the dependencies for WT and can download the Code for Waymarked trails itself.
+For testing and debugging you can clone the git repository into an arbitrary folder and run django-admin to start a webserver at port 8000 (see next major paragraph). For a production machine you probably want to use an apache server and install WT inside `/srv/www` or `/var/www`:
+
 Prepare installation directory:
 
     mkdir /srv/www
@@ -224,8 +211,12 @@ repository, so:
 
     git remote add upstream git@github.com:lonvia/waymarked-trails-site.git
 
+### Edit settings
+
 You should look through and edit `django/src/routemap/common/settings.py` and
 the settings files for those route categories that you are going to use.
+To overwrite common settings, define them in 
+`django/src/routemap/common/settings_local.py`.
 Although the [secret key](https://docs.djangoproject.com/en/1.4/ref/settings
 /#secret-key) is only needed when the admin interface is enabled, django
 will complain, and you might need it in the future. You may generate a random
@@ -262,6 +253,39 @@ from OSM, but as that part isn't covered by this guide yet, we make a fake date 
     tar xjf hiking_symbols.tar.bz2
     rm hiking_symbols.tar.bz2
 
+
+# Testing your site
+
+If everything is set up correctly you should now be able to test your setup
+with the Django built in web server on port 8000:
+
+    PYTHONPATH=/srv/www/[mydomain.com]/django/src:/srv/www/[mydomain.com]/django/contrib django-admin.py runserver --settings=routemap.hiking.settings 0.0.0.0:8000
+
+The built in webserver will take into account changes you do to the code
+immediately, and you should be able to run it without being root. 
+Tiles are served from open
+
+# Apache Server setup
+
+See [Apache 2 webserver on Debian 6](http://library.linode.com/web-
+servers/apache/installation/debian-6-squeeze) for basic Apache setup.
+
+WT provides apache configuration files, but can be used with other web servers
+supported by Django (for example Nginx), and tested with the Python testing
+web server. Apache with python and
+[mod_wsgi](https://docs.djangoproject.com/en/1.4/topics/install/#install-
+apache-and-mod-wsgi) support will be used in this guide.
+
+### Install Apache
+
+Install Apache and support packages:
+
+    apt-get install apache2 libapache2-mod-python libapache2-mod-wsgi
+
+Linode users can tune Apache according to [“Hosting a Website” linode
+guide](http://library.linode.com/hosting-website#sph_optimizing-apache-
+for-a-linode-512).
+
 ### Set up apache
 
 You need to configure Apache for your site, the more common way is to set up a
@@ -273,7 +297,7 @@ upon the apache settings distributed with WT:
     WSGIScriptAlias / /srv/www/[mydomain.com]/django/apache/django_hiking.wsgi
 
 The default WT configuration assumes that each route category (hiking,
-cycling, etc.) has their own domain (hiking.lonvia.de, cycling.lonvia.de,
+cycling, etc.) has their own domain (hiking.waymarkedtrails.org, cycling.waymarkedtrails.org,
 etc.), and thus you’d need to set up a virtual environment for each category.
 
 Disable default config:
@@ -284,18 +308,8 @@ Enable your virtual environment config:
 
     a2ensite [mydomain.com]
 
-# Run your site!
-
-If everything is set up correctly you should now be able to test your setup
-with the Django built in web server on port 8000:
-
-    PYTHONPATH=/srv/www/[mydomain.com]/django/src:/srv/www/[mydomain.com]/django/contrib django-admin.py runserver --settings=routemap.hiking.settings 0.0.0.0:8000
-
-The built in webserver will take into account changes you do to the code
-immediately, and you should be able to run it without being root.
-
 Your regular Apache setup should also be working by now:
 
     /etc/init.d/apache2 reload (or ‘start’, if it was off).
 
-Congratulations!
+
