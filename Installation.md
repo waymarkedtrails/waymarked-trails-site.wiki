@@ -20,7 +20,7 @@ While you will usually set up your own database with
 go that far yet (FIXME). Instead we import a ready-made database, fake the update
 timestamp, and import the necessary symbols.
 
-## General Debian/server setup
+## General Debian / Linux server setup
 
   1. [Linode getting started](http://library.linode.com/getting-started)
   2. [Debian Linode security stack script](http://www.linode.com/stackscripts/view/?StackScriptID=165)
