@@ -36,7 +36,9 @@ and/or contribute to it, git is recommended.
 
 Install git:
 
-    apt-get install git
+```sh
+apt-get install git
+```
 
 The [Github guide](http://help.github.com/linux-set-up-git/#_set_up_ssh_keys)
 is good for setting up git. Do the “Set up SSH keys” and “Set up your info”
@@ -312,4 +314,24 @@ Your regular Apache setup should also be working by now:
 
     /etc/init.d/apache2 reload (or ‘start’, if it was off).
 
+# Creating your own database, map tiles, and symbols
 
+*This is a preliminary draft*
+
+## Mapnik
+
+WT requires a version of Mapnik customised by @lonvia (see diff at below URL). As such we need to download the customised source, install dependencies, build and install Mapnik.
+
+1. We start by downloading with git:
+
+```sh
+git clone https://github.com/lonvia/mapnik.git
+```
+
+2. Install dependencies [as listed on the Mapnik Github Wiki](https://github.com/mapnik/mapnik/wiki/DebianInstallation).
+
+3. Configure, make and install as described on the same wiki:
+
+```sh
+./configure && make && make install
+```
