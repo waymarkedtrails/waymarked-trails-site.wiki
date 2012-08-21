@@ -330,7 +330,7 @@ git clone https://github.com/lonvia/mapnik.git
 
 2. Install dependencies [as listed on the Mapnik Github Wiki](https://github.com/mapnik/mapnik/wiki/DebianInstallation).
 
-3. Configure, make and install as described on the same wiki:
+3. Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md):
 
 ```sh
 ./configure && make && make install
