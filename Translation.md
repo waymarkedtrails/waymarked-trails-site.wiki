@@ -1,6 +1,6 @@
 The translation of interface messages itself is handled by Translatewiki, if you'd like to help translating, please check [the translation page there](http://translatewiki.net/wiki/Translating:Waymarked_Trails).
 
-Translatewiki is using MediaWiki with [the "Translate" extension](http://www.mediawiki.org/wiki/Extension:Translate). Configuration for Waymarked Trails is [kept together with OpenStreetMap configurations in the Wikimedia SVN repositories](http://svn.wikimedia.org/viewvc/mediawiki/trunk/translatewiki/OpenStreetMap/).
+Translatewiki is using MediaWiki with [the "Translate" extension](http://www.mediawiki.org/wiki/Extension:Translate). Configuration for Waymarked Trails is [kept together with OpenStreetMap configurations in the Wikimedia git repositories](https://gerrit.wikimedia.org/r/gitweb?p=translatewiki.git;a=tree;f=OpenStreetMap).
 
 ## Technical notes about internationalisation
 
