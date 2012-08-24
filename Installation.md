@@ -13,18 +13,18 @@ need to be customised by you, these have been wrapped with square brackets, f.
 ex: `[mydomain.com]` (beware that there are also commands where the brackets are
 part of the command and need to be preserved).
 
-## Hardware requirements
+# Hardware requirements
 
 Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM.
 
-## Get the website running
+# Get the website running
 
 While you will usually set up your own database with
 [osgende](https://github.com/lonvia/osgende), this installation manual doesn’t
 go that far yet (FIXME). Instead we import a ready-made database, fake the update
 timestamp, and import the necessary symbols.
 
-### General Debian / Linux server setup
+## General Debian / Linux server setup
 
   1. [Linode getting started](http://library.linode.com/getting-started)
   2. [Debian Linode security stack script](http://www.linode.com/stackscripts/view/?StackScriptID=165)
@@ -32,7 +32,7 @@ timestamp, and import the necessary symbols.
   4. [Set up firewall](http://wiki.debian.org/iptables)
   5. [Django, Apache and mod_wsgi on Debian 6 (Squeeze)](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze)
 
-### Git
+## Git
 
 WT [can be download as a tarball from Github](https://github.com/lonvia
 /waymarked-trails-site/downloads). However, to keep the software up to date,
