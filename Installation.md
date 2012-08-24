@@ -13,6 +13,10 @@ need to be customised by you, these have been wrapped with square brackets, f.
 ex: `[mydomain.com]` (beware that there are also commands where the brackets are
 part of the command and need to be preserved).
 
+# Hardware requirements
+
+Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM.
+
 # To run the website
 
 While you will usually set up your own database with
@@ -322,16 +326,8 @@ Your regular Apache setup should also be working by now:
 
 WT requires a version of Mapnik customised by @lonvia (see diff at below URL). As such we need to download the customised source, install dependencies, build and install Mapnik.
 
-1. We start by downloading with git:
+1. We start by downloading with git: `git clone https://github.com/lonvia/mapnik.git`
 
-```sh
-git clone https://github.com/lonvia/mapnik.git
-```
+2. Install dependencies [as listed on the Mapnik Github Wiki](https://github.com/mapnik/mapnik/wiki/DebianInstallation) or in the Mapnik docs. On Debian 6 you will have to [make a new version of Boost](https://github.com/zaphoyd/websocketpp/wiki/Build-on-debian).
 
-2. Install dependencies [as listed on the Mapnik Github Wiki](https://github.com/mapnik/mapnik/wiki/DebianInstallation).
-
-3. Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md):
-
-```sh
-./configure && make && make install
-```
+3. Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md): `./configure && make && make install`.
