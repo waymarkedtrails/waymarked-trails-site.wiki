@@ -13,18 +13,18 @@ need to be customised by you, these have been wrapped with square brackets, f.
 ex: `[mydomain.com]` (beware that there are also commands where the brackets are
 part of the command and need to be preserved).
 
-# Hardware requirements
+## Hardware requirements
 
 Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM.
 
-# To run the website
+## Get the website running
 
 While you will usually set up your own database with
 [osgende](https://github.com/lonvia/osgende), this installation manual doesn’t
 go that far yet (FIXME). Instead we import a ready-made database, fake the update
 timestamp, and import the necessary symbols.
 
-## General Debian / Linux server setup
+### General Debian / Linux server setup
 
   1. [Linode getting started](http://library.linode.com/getting-started)
   2. [Debian Linode security stack script](http://www.linode.com/stackscripts/view/?StackScriptID=165)
@@ -32,7 +32,7 @@ timestamp, and import the necessary symbols.
   4. [Set up firewall](http://wiki.debian.org/iptables)
   5. [Django, Apache and mod_wsgi on Debian 6 (Squeeze)](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze)
 
-## Git
+### Git
 
 WT [can be download as a tarball from Github](https://github.com/lonvia
 /waymarked-trails-site/downloads). However, to keep the software up to date,
@@ -175,6 +175,8 @@ Install osgende:
 
     wget -O osgende.tar.gz https://github.com/lonvia/osgende/tarball/master
     pip install osgende.tar.gz
+
+Not all the scripts are installed with this command. So keep your (unpacked) archive for later.
 
 ## Install Waymarked Trails
 
@@ -331,3 +333,13 @@ WT requires a version of Mapnik customised by @lonvia (see diff at below URL). A
 2. Install dependencies [as listed on the Mapnik Github Wiki](https://github.com/mapnik/mapnik/wiki/DebianInstallation) or in the Mapnik docs. On Debian 6 you will have to [make a new version of Boost](https://github.com/zaphoyd/websocketpp/wiki/Build-on-debian).
 
 3. Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md): `./configure && make && make install`.
+
+## Building the database
+
+Get the planet.osm or an extract for your area from [one of the mirrors](http://wiki.openstreetmap.org/wiki/Planet.osm) (you can get the .pbf version, but will then have to convert it to XML using osmosis. Output can be piped directly).:
+
+    wget [URL]
+
+Import the planet/excerpt using osgende (calling the DB planet in this example, feel free to use another name):
+    cd osgende/tools/dumper
+    createdb -U osm [mydb]
