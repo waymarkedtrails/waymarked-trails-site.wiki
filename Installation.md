@@ -1,15 +1,12 @@
 Waymarked Trails (WT) is a web application built on mostly standard UNIX
-server applications (Linux, Apache, PostgreSQL, Python, Django), and made to
-run on the latest stable [Debian](http://www.debian.org/) release (6.0, or
-"Squeeze" in May 2012). This guide should be pretty thorough, and is based on
-an installation on Debian 6 on the cheapest [Linode](http://www.linode.com/)
-instance available (512 MB RAM as of May 2012).
+server applications (Linux, Apache, PostgreSQL, Python, Django). This guide should be pretty thorough, and is based on an installation on [Debian](http://www.debian.org/) Wheezy.
 
-Most commands provided in the following will have to be done as a super user.
+Most commands provided in the following will have to be done as a *super user*.
 You become super user by prefixing your commands with `sudo `, or by changing to
 the superuser with `sudo su`. You should also update your repository
-information before starting installation with `apt-get update`. Some values
-need to be customised by you, these have been wrapped with square brackets, f.
+information before starting installation with `apt-get update`.
+
+Some values need to be customised by you, these have been wrapped with square brackets, f.
 ex: `[mydomain.com]` (beware that there are also commands where the brackets are
 part of the command and need to be preserved).
 
@@ -40,9 +37,7 @@ and/or contribute to it, git is recommended.
 
 Install git:
 
-```sh
-apt-get install git
-```
+    apt-get install git
 
 The [Github guide](http://help.github.com/linux-set-up-git/#_set_up_ssh_keys)
 is good for setting up git. Do the “Set up SSH keys” and “Set up your info”
@@ -61,22 +56,33 @@ Django version, and some extras needed further on.
 
 Install required python tools:
 
-    apt-get install python-pip python-docutils python-dev python-yaml
+    apt-get install python-pip python-docutils python-dev python-yaml python-shapely python-numpy
 
-(‘python-dev’ is need by psycopg2 to be installed later on, python-yaml is used for the help pages).
+(python-dev is needed by psycopg2 to be installed later on, python-yaml is used for the help pages, python-shapely and python-numpy are required by osgende which we install further on).
 
 ### Django
 
-Django is the web framework used for serving the web pages. The Debian 6
-repositories doesn’t have the latest required version of Django (1.3), and so
-we have to use pip. We also need Markdown for an easy-to-write, easy-to-read
-lightweight markup language used in Django to format text and make links, and
+Django is the web framework used for serving the web pages. We also need Markdown for an easy-to-write, easy-to-read lightweight markup language used in Django to format text and make links, and
 [django-localeurl](http://pypi.python.org/pypi/django-localeurl) which enables
 simple URLs per locale, such as hiking.lonvia.de/ru.
 
+Install Django:
+    apt-get install python-django
+
 Install Django with utilities:
 
-    pip install Django django-localeurl markdown
+    pip install django-localeurl markdown
+
+## Install osgende
+
+osgende is a collection of Python scripts used to process OSM data and both when importing the data to postgresql and when Django presents the data. You will need to install the scripts globally, but also keep the tools for later in the install process.
+
+Install osgende:
+
+    wget -O osgende.tar.gz https://github.com/lonvia/osgende/tarball/master
+    pip install osgende.tar.gz
+
+Not all the scripts are installed with this command. So keep your (unpacked) archive for later.
 
 ## PostgreSQL and add-ons
 
@@ -153,19 +159,6 @@ FIXME: Can the above be merged into one command?
 ### Import databases
 
 Database dumps for development purposes can be provided on request. Please contact lonvia if you need one.
-
-## Install osgende
-
-Install dependencies:
-
-    apt-get install python-shapely python-numpy
-
-Install osgende:
-
-    wget -O osgende.tar.gz https://github.com/lonvia/osgende/tarball/master
-    pip install osgende.tar.gz
-
-Not all the scripts are installed with this command. So keep your (unpacked) archive for later.
 
 ## Install Waymarked Trails
 
