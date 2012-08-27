@@ -14,12 +14,7 @@ part of the command and need to be preserved).
 
 Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM.
 
-# Get the website running
-
-While you will usually set up your own database with
-[osgende](https://github.com/lonvia/osgende), this installation manual doesn’t
-go that far yet (FIXME). Instead we import a ready-made database, fake the update
-timestamp, and import the necessary symbols.
+# Installation
 
 ## General Debian / Linux server setup
 
@@ -67,22 +62,31 @@ Django is the web framework used for serving the web pages. We also need Markdow
 simple URLs per locale, such as hiking.lonvia.de/ru.
 
 Install Django:
+
     apt-get install python-django
 
 Install Django with utilities:
 
     pip install django-localeurl markdown
 
-## Install osgende
+## osgende
 
-osgende is a collection of Python scripts used to process OSM data and both when importing the data to postgresql and when Django presents the data. You will need to install the scripts globally, but also keep the tools for later in the install process.
+osgende is a collection of Python scripts used to process OSM data and both when importing the data to postgresql and when Django presents the data. You will need to install the scripts globally, but also keep the originals for later in the install process.
 
 Install osgende:
 
-    wget -O osgende.tar.gz https://github.com/lonvia/osgende/tarball/master
-    pip install osgende.tar.gz
+    git clone https://github.com/lonvia/osgende.git
+    pip install osgende/
 
-Not all the scripts are installed with this command. So keep your (unpacked) archive for later.
+## Mapnik
+
+WT requires a version of Mapnik customised by @lonvia (see diff at below URL). As such we need to download the customised source, install dependencies, build and install Mapnik.
+
+1. Download with git: `git clone https://github.com/lonvia/mapnik.git`
+
+2. Install dependencies [as listed on the Mapnik Github Wiki](https://github.com/mapnik/mapnik/wiki/DebianInstallation) or in the Mapnik docs. On Debian 6 you will have to [make a new version of Boost](https://github.com/zaphoyd/websocketpp/wiki/Build-on-debian).
+
+3. Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md): `./configure && make && make install`.
 
 ## PostgreSQL and add-ons
 
@@ -90,11 +94,9 @@ PostgreSQL is the database used to serve information about the routes and render
 overlay tiles. The database is fed by data from OpenStreetMap which is processed
 with osgende.
 
-### Install PostgreSQL
-
 Install PostgreSQL:
 
-    apt-get install postgresql libgeos-3.2.0 libgeos-c1 libgeos-dev postgis postgresql-8.4-postgis postgresql-contrib-8.4 libpq-dev
+    apt-get install postgresql libgeos-dev postgresql-9.1-postgis postgresql-contrib libpq-dev
 
 (Most of the extra packages are needed to make PostgreSQL "geoaware" and/or are requirements for software to be installed.)
 
@@ -102,13 +104,12 @@ Install latest psycopg2:
 
     pip install psycopg2
 
-[Update paths to all system
-libraries](http://stackoverflow.com/questions/6850500/postgis-installation-
+[Update paths to all system libraries](http://stackoverflow.com/questions/6850500/postgis-installation-
 type-geometry-does-not-exist):
 
     ldconfig
 
-### Set up databases
+## Set up the databases
 
 Create super users for PostgreSQL, including [you]r user:
 
@@ -118,47 +119,34 @@ Create super users for PostgreSQL, including [you]r user:
     exit
 
 Allow yourself to access the DB as osm by adding the following lines to
-‘/etc/postgresql/8.4/main/pg_hba.conf’:
+‘/etc/postgresql/9.1/main/pg_hba.conf’ and commenting out the first default rule (`#local    all        all    peer`, FIXME: This is likely to be bad advice):
 
-    local    all    osm                    trust
-    host     all    osm    127.0.0.1/32    trust
+    # osm access
+    local   all             osm                                     trust
+    host    all             osm             127.0.0.1/32            trust
 
 Restart PostgreSQL to take into account access changes:
 
-    sudo /etc/init.d/postgresql restart
+    /etc/init.d/postgresql restart
 
-Create planet database:
+Get the planet.osm or an extract for your area from [one of the mirrors](http://wiki.openstreetmap.org/wiki/Planet.osm) (you can get the .pbf version, but will then have to convert it to XML using osmosis. Output can be piped directly).:
 
-    createdb -U osm planet
+    wget [URL]
 
-[Create language pspgsql in the database](http://archives.postgresql.org
-/pgsql-sql/2003-05/msg00465.php):
-
-    createlang plpgsql planet
-
-### Run SQL scripts on planet database
+Import planet/excerpt using osgende:
 
 Because of ON_ERROR_STOP=1 these commands will abort as soon as there is an
 error (which there will hopefully not be). If you do something wrong here you
-can drop the planet database (`dropdb planet`) and start over again at createdb...
+can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: Cubersome way to handle authentication)) and start over again at `createdb`.
 
-postgis.sql:
+    cd osgende/tools/dumper
+    createdb -U osm [mydb]
+    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/postgis.sql
+    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
+    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f schema_setup.sql
+    bzcat [your_download.osm.bz2] | python import_osm.py -d planet -u osm -t /tmp    
 
-    psql -v ON_ERROR_STOP=1 -U osm -d planet -f /usr/share/postgresql/8.4/contrib/postgis-1.5/postgis.sql
-
-spatial_ref_sys.sql:
-
-    psql -v ON_ERROR_STOP=1 -U osm -d planet -f /usr/share/postgresql/8.4/contrib/postgis-1.5/spatial_ref_sys.sql
-
-hstore.sql:
-
-    psql -v ON_ERROR_STOP=1 -U osm -d planet -f /usr/share/postgresql/8.4/contrib/hstore.sql
-
-FIXME: Can the above be merged into one command?
-
-### Import databases
-
-Database dumps for development purposes can be provided on request. Please contact lonvia if you need one.
+(FIXME: Can the psql commands above be merged into one command?)
 
 ## Install Waymarked Trails
 
@@ -301,27 +289,3 @@ Enable your virtual environment config:
 Your regular Apache setup should also be working by now:
 
     /etc/init.d/apache2 reload (or ‘start’, if it was off).
-
-# Creating your own database, map tiles, and symbols
-
-*This is a preliminary draft*
-
-## Mapnik
-
-WT requires a version of Mapnik customised by @lonvia (see diff at below URL). As such we need to download the customised source, install dependencies, build and install Mapnik.
-
-1. We start by downloading with git: `git clone https://github.com/lonvia/mapnik.git`
-
-2. Install dependencies [as listed on the Mapnik Github Wiki](https://github.com/mapnik/mapnik/wiki/DebianInstallation) or in the Mapnik docs. On Debian 6 you will have to [make a new version of Boost](https://github.com/zaphoyd/websocketpp/wiki/Build-on-debian).
-
-3. Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md): `./configure && make && make install`.
-
-## Building the database
-
-Get the planet.osm or an extract for your area from [one of the mirrors](http://wiki.openstreetmap.org/wiki/Planet.osm) (you can get the .pbf version, but will then have to convert it to XML using osmosis. Output can be piped directly).:
-
-    wget [URL]
-
-Import the planet/excerpt using osgende (calling the DB planet in this example, feel free to use another name):
-    cd osgende/tools/dumper
-    createdb -U osm [mydb]
