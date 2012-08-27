@@ -152,18 +152,7 @@ FIXME: Can the above be merged into one command?
 
 ### Import databases
 
-Download the database dumps:
-
-    wget -O hiking.dump http://dev.lonvia.de/misc/hiking_120414.dump
-    wget -O planet.dump http://dev.lonvia.de/misc/planet_120414.dump
-
-Import hiking.dump:
-
-    pg_restore -U osm -d planet hiking.dump
-
-Import planet.dump:
-
-    pg_restore -U osm -d planet planet.dump
+Database dumps for development purposes can be provided on request. Please contact lonvia if you need one.
 
 ## Install osgende
 
