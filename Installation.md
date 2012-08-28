@@ -51,9 +51,9 @@ Django version, and some extras needed further on.
 
 Install required python tools:
 
-    apt-get install python-pip python-docutils python-dev python-yaml python-shapely python-numpy
+    apt-get install python-pip python-docutils python-dev python-yaml python-shapely python-numpy python-cairo python-gtk2
 
-(python-dev is needed by psycopg2 to be installed later on, python-yaml is used for the help pages, python-shapely and python-numpy are required by osgende which we install further on).
+(python-dev is needed by psycopg2 to be installed later on, python-yaml is used for the help pages, python-shapely, python-numpy and python-cairo are required by osgende which we install further on).
 
 ### Django
 
@@ -111,19 +111,15 @@ type-geometry-does-not-exist):
 ## Install Waymarked Trails
 
 Now we have prepared all the dependencies for WT and can download the Code for Waymarked trails itself.
-For testing and debugging you can clone the git repository into an arbitrary folder and run django-admin to start a webserver at port 8000 (see next major paragraph). For a production machine you probably want to use an apache server and install WT inside `/srv/www` or `/var/www`:
+For testing and debugging you can clone the git repository into an arbitrary folder and run django-admin to start a webserver at port 8000 (see next major paragraph). For a production machine you'd probably want to use an apache server and install WT inside `/srv/www` or `/var/www` ([we'll use `/srv` because it is independent of the package manager](http://www.eyrie.org/~eagle/notes/debian/server.html)):
 
 Prepare installation directory:
 
     mkdir /srv/www
 
-[We use `/srv` because it is independent of the package
-manager](http://www.eyrie.org/~eagle/notes/debian/server.html). Another common
-alternative is `/var/www`.
-
 Give apache access to the web server directory:
 
-    sudo chown -R www-data.www-data www
+    chown -R www-data.www-data /srv/www
 
 You might want to follow [these
 instructions](http://serverfault.com/a/65416/118270) for a good scheme for
@@ -134,7 +130,7 @@ ownership on the git repository to be downloaded in the next step.
 
 Download code (use your fork, if you made one):
 
-    git clone [git@github.com](mailto:git@github.com):lonvia/waymarked-trails-site.git
+    git clone git@github.com:lonvia/waymarked-trails-site.git
 
 Rename your repository / site directory:
 
@@ -153,8 +149,8 @@ repository, so:
 
 You should look through and edit `django/src/routemap/common/settings.py` and
 the settings files for those route categories that you are going to use.
-To overwrite common settings, define them in 
-`django/src/routemap/common/settings_local.py`.
+You can define your own local common settings in 
+`django/src/routemap/common/settings_local.py` to prevent conflict when upgrading WT.
 Although the [secret key](https://docs.djangoproject.com/en/1.4/ref/settings
 /#secret-key) is only needed when the admin interface is enabled, django
 will complain, and you might need it in the future. You may generate a random
@@ -164,14 +160,10 @@ will complain, and you might need it in the future. You may generate a random
 
 ### Compile locales
 
-The git repository of WT does not contain the compiled locales necessary for internationalisation to work (see [[Translation]]). To compile them you will need the gettext package:
-
-    apt-get install gettext
-
-and after installing it, you can compile the locales so:
+The git repository of WT does not contain the compiled locales necessary for internationalisation to work (see [[Translation]]).
 
     cd django
-    django-admin.py compilemessages
+    django-admin compilemessages
 
 If you add the above lines to `.git/hooks/post-merge` the locales will automatically compile after a merge. Compiled locale files are ignored in .gitignore, so you need not worry about them if you want to push changes in git.
 
@@ -229,6 +221,8 @@ can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: 
     bzcat [your_download.osm.bz2] | python import_osm.py -d [mydb] -u osm -t /tmp
 
 (FIXME: Can the psql commands above be merged into one command?)
+
+
 
 # Testing your site
 
