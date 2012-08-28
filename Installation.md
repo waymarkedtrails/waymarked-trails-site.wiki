@@ -84,8 +84,7 @@ WT requires a version of Mapnik customised by @lonvia (see diff at below URL). A
 
 1. Download with git: `git clone https://github.com/lonvia/mapnik.git`
 
-2. Install dependencies [as listed on the Mapnik Github Wiki](https://github.com/mapnik/mapnik/wiki/DebianInstallation) or in the Mapnik docs. On Debian 6 you will have to [make a new version of Boost](https://github.com/zaphoyd/websocketpp/wiki/Build-on-debian).
-
+2. Install dependencies: `apt-get install libfreetype6-dev libxml2-dev libltdl-dev libpng-dev libtiff-dev libproj-dev libicu-dev libboost-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev libboost-thread-dev libboost-python-dev libboost-program-options-dev libsqlite3-dev`.
 3. Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md): `./configure && make && make install`.
 
 ## PostgreSQL and add-ons
@@ -108,45 +107,6 @@ Install latest psycopg2:
 type-geometry-does-not-exist):
 
     ldconfig
-
-## Set up the databases
-
-Create super users for PostgreSQL, including [you]r user:
-
-    sudo su postgres
-    createuser -s osm
-    createuser -s [you]
-    exit
-
-Allow yourself to access the DB as osm by adding the following lines to
-‘/etc/postgresql/9.1/main/pg_hba.conf’ and commenting out the first default rule (`#local    all        all    peer`, FIXME: This is likely to be bad advice):
-
-    # osm access
-    local   all             osm                                     trust
-    host    all             osm             127.0.0.1/32            trust
-
-Restart PostgreSQL to take into account access changes:
-
-    /etc/init.d/postgresql restart
-
-Get the planet.osm or an extract for your area from [one of the mirrors](http://wiki.openstreetmap.org/wiki/Planet.osm) (you can get the .pbf version, but will then have to convert it to XML using osmosis. Output can be piped directly).:
-
-    wget [URL]
-
-Import planet/excerpt using osgende:
-
-Because of ON_ERROR_STOP=1 these commands will abort as soon as there is an
-error (which there will hopefully not be). If you do something wrong here you
-can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: Cubersome way to handle authentication)) and start over again at `createdb`.
-
-    cd osgende/tools/dumper
-    createdb -U osm [mydb]
-    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/postgis.sql
-    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
-    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f schema_setup.sql
-    bzcat [your_download.osm.bz2] | python import_osm.py -d planet -u osm -t /tmp    
-
-(FIXME: Can the psql commands above be merged into one command?)
 
 ## Install Waymarked Trails
 
@@ -231,6 +191,44 @@ from OSM, but as that part isn't covered by this guide yet, we make a fake date 
     tar xjf hiking_symbols.tar.bz2
     rm hiking_symbols.tar.bz2
 
+### Set up the databases
+
+Create super users for PostgreSQL, including [you]r user:
+
+    sudo su postgres
+    createuser -s osm
+    createuser -s [you]
+    exit
+
+Allow yourself to access the DB as osm by adding the following lines to
+‘/etc/postgresql/9.1/main/pg_hba.conf’ and commenting out the first default rule (`#local    all        all    peer`, FIXME: This is likely to be bad advice):
+
+    # osm access
+    local   all             osm                                     trust
+    host    all             osm             127.0.0.1/32            trust
+
+Restart PostgreSQL to take into account access changes:
+
+    /etc/init.d/postgresql restart
+
+Get the planet.osm or an extract for your area from [one of the mirrors](http://wiki.openstreetmap.org/wiki/Planet.osm) (you can get the .pbf version, but will then have to convert it to XML using osmosis. Output can be piped directly).:
+
+    wget [URL]
+
+Import planet/excerpt using osgende:
+
+Because of ON_ERROR_STOP=1 these commands will abort as soon as there is an
+error (which there will hopefully not be). If you do something wrong here you
+can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: Cubersome way to handle authentication)) and start over again at `createdb`.
+
+    cd osgende/tools/dumper
+    createdb -U osm [mydb]
+    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/postgis.sql
+    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
+    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f schema_setup.sql
+    bzcat [your_download.osm.bz2] | python import_osm.py -d [mydb] -u osm -t /tmp
+
+(FIXME: Can the psql commands above be merged into one command?)
 
 # Testing your site
 
