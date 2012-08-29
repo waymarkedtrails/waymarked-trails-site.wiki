@@ -218,6 +218,7 @@ can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: 
     psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/postgis.sql
     psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
     psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f schema_setup.sql
+    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f index_setup.sql
     bzcat [your_download.osm.bz2] | python import_osm.py -d [mydb] -u osm -t /tmp
 
 (FIXME: Can the psql commands above be merged into one command?)
