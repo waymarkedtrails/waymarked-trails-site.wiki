@@ -8,7 +8,7 @@ information before starting installation with `apt-get update`.
 
 Some values need to be customised by you, these have been wrapped with square brackets, f.
 ex: `[mydomain.com]` (beware that there are also commands where the brackets are
-part of the command and need to be preserved).
+part of the command and need to be preserved). This guide is made for setting up one theme (hiking), you'll have to repeat some steps to set up for several themes.
 
 (FIXME: it isn't always clear which path you have / should have for a command)
 
@@ -176,15 +176,6 @@ from OSM, but as that part isn't covered by this guide yet, we make a fake date 
 
     echo 2011-12-12T12:12:12Z > /srv/www/[mydomain.com]/last_update
 
-### Import hiking symbols
-
-    sudo apt-get install bzip2
-    cd /srv/www/[mydomain.com]/static
-    rm -rf hikingsyms/
-    wget http://dev.lonvia.de/misc/hiking_symbols.tar.bz2
-    tar xjf hiking_symbols.tar.bz2
-    rm hiking_symbols.tar.bz2
-
 ### Set up the databases
 
 Create super users for PostgreSQL, including [you]r user:
@@ -240,6 +231,19 @@ The "-j" option on the last command specifies number of threads, which you shoul
 
     grep processor /proc/cpuinfo | wc -l
 
+Create the map tiles:
+
+    mkdir /var/www/tiles/hiking
+    cd osgende/tools/mapnik/
+
+If you have you have used a name other than "planet" on your database, you need to specify it in db/styles/inc/datasource.inc:
+
+    nano /srv/www/route.is/db/styles/inc/datasource.inc
+
+Render tiles:
+
+    python mapgen.py -j 4 -r -d norway -u osm -z 0-17 -c hiking.defstyle /srv/www/route.is/db/styles/hikingmap.xml /var/www/tiles/hiking/
+
 # Testing your setup
 
 If everything is set up correctly you should now be able to test your setup
@@ -275,12 +279,13 @@ for-a-linode-512).
 ### Set up apache
 
 You need to configure Apache for your site, the more common way is to set up a
-Virtual Environment. Base your configuration on the “[Django, Apache, mod_wsgi
-guide](http://library.linode.com/frameworks/django-apache-mod-
-wsgi/debian-6-squeeze)” and be sure to use the following line where you call
+Virtual Environment. Base your configuration on the [Django, Apache, mod_wsgi
+guide](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze) and be sure to use the following line where you call
 upon the apache settings distributed with WT:
 
     WSGIScriptAlias / /srv/www/[mydomain.com]/django/apache/django_hiking.wsgi
+
+To serve your own tiles you also need to add rewrite rules (the directories of higher zoomlevels are split to avoid having too many files per subdirectory) and alias for the tiles (since they are outside django directories) to the virtual environment.
 
 The default WT configuration assumes that each route category (hiking,
 cycling, etc.) has their own sub-domain (hiking.waymarkedtrails.org, cycling.waymarkedtrails.org,
