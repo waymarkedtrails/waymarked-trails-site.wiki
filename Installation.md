@@ -10,6 +10,8 @@ Some values need to be customised by you, these have been wrapped with square br
 ex: `[mydomain.com]` (beware that there are also commands where the brackets are
 part of the command and need to be preserved).
 
+(FIXME: it isn't always clear which path you have / should have for a command)
+
 # Hardware requirements
 
 Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM.
@@ -218,14 +220,27 @@ can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: 
     psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/postgis.sql
     psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
     psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f schema_setup.sql
-    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f index_setup.sql
     bzcat [your_download.osm.bz2] | python import_osm.py -d [mydb] -u osm -t /tmp
+    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f index_setup.sql
+    psql -U osm -d [mydb]
+        CREATE SCHEMA admin;        
+        CREATE SCHEMA hiking;
+        \q
 
 (FIXME: Can the psql commands above be merged into one command?)
 
+Create the derived tables:
 
+    cd waymarked-trails/db/src
+    PYTHONPATH=. python makedb.py -d [mydb] -u osm admin create
+    PYTHONPATH=. python makedb.py -d [mydb] -u osm hiking create
+    PYTHONPATH=. python makedb.py -d [mydb] -u osm -j 4 hiking import
 
-# Testing your site
+The "-j" option on the last command specifies number of threads, which you should adjust to the number of processor cores available to you. You may list your number of cores so:
+
+    grep processor /proc/cpuinfo | wc -l
+
+# Testing your setup
 
 If everything is set up correctly you should now be able to test your setup
 with the Django built in web server on port 8000:
@@ -245,7 +260,7 @@ WT provides apache configuration files, but can be used with other web servers
 supported by Django (for example Nginx), and tested with the Python testing
 web server. Apache with python and
 [mod_wsgi](https://docs.djangoproject.com/en/1.4/topics/install/#install-
-apache-and-mod-wsgi) support will be used in this guide.
+apache-and-mod-wsgi) support is used in this guide.
 
 ### Install Apache
 
@@ -268,7 +283,7 @@ upon the apache settings distributed with WT:
     WSGIScriptAlias / /srv/www/[mydomain.com]/django/apache/django_hiking.wsgi
 
 The default WT configuration assumes that each route category (hiking,
-cycling, etc.) has their own domain (hiking.waymarkedtrails.org, cycling.waymarkedtrails.org,
+cycling, etc.) has their own sub-domain (hiking.waymarkedtrails.org, cycling.waymarkedtrails.org,
 etc.), and thus you’d need to set up a virtual environment for each category.
 
 Disable default config:
