@@ -302,3 +302,18 @@ Enable your virtual environment config:
 Your regular Apache setup should also be working by now:
 
     /etc/init.d/apache2 reload (or ‘start’, if it was off).
+
+# Optional/new features
+
+## Elevation profile
+
+The elevation profile is currently under development at WNRI/route.is.
+
+Requirements:
+
+    apt-get install python-gdal python-scipy python-matplotlib python-pyproj
+    pip install geojson
+
+(FIXME: is there a debian package for geojson?)
+
+(FIXME) Matplotlib also needs to write its settings somewhere, and since it will be run by the apache user (when using apache) you'll either need to set MPLCONFIGDIR to a writable directory or simply create /var/www/.matplotlib and make it writable for www-data.
