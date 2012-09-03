@@ -216,6 +216,7 @@ can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: 
     psql -U osm -d [mydb]
         CREATE SCHEMA admin;        
         CREATE SCHEMA hiking;
+        CREATE EXTENSION pg_trgm;
         \q
 
 (FIXME: Can the psql commands above be merged into one command?)
@@ -242,7 +243,7 @@ If you have you have used a name other than "planet" on your database, you need 
 
 Render tiles:
 
-    python mapgen.py -j 4 -r -d norway -u osm -z 0-17 -c hiking.defstyle /srv/www/route.is/db/styles/hikingmap.xml /var/www/tiles/hiking/
+    python mapgen.py -j 4 -r -d [mydb] -u osm -z 0-17 -c hiking.defstyle /srv/www/route.is/db/styles/hikingmap.xml /var/www/tiles/hiking/
 
 # Testing your setup
 
