@@ -1,6 +1,15 @@
-If you would like to add an elevation profile to each route, then please make sure createElevationProfile(osmid) is called in showRouteInfo() in the file Routes.js.
 
 ## Install dependencies
+For running the elevation profile you will need the following Python packages on your system:
+* shapely
+* matplotlib
+* geojson
+* numpy
+* pyproj
+* scipy
+* gdal
+
+All packages can be installed by pip or apt-get. 
 
 ## Create elevation DEM data
 The elevation profiles is tested with ASTER data. You can download ASTER data at:
@@ -22,3 +31,6 @@ Finally you need to add the result files to av virtual file:
 gdalbuildvrt new_virtual_file.vrt *.tif
 
 This virtual files together with all the TIF-files should reside in the same directory and the virtual file needs to be referenced from the ELEVATION_PROFILE_DEM settings. 
+
+## Settings 
+Make sure that createElevationProfile(osmid) is called in showRouteInfo() in the file Routes.js.
