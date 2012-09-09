@@ -12,7 +12,7 @@ part of the command and need to be preserved). This guide is made for setting up
 
 (FIXME: it isn't always clear which path you have / should have for a command)
 
-FIXME: Add note about not serving `.git`
+FIXME: Add [note about not serving `.git`](http://serverfault.com/questions/128069/how-do-i-prevent-apache-from-serving-the-git-directory)
 
 # Hardware requirements
 
