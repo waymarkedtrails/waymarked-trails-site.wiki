@@ -12,6 +12,8 @@ part of the command and need to be preserved). This guide is made for setting up
 
 (FIXME: it isn't always clear which path you have / should have for a command)
 
+FIXME: Add note about not serving `.git`
+
 # Hardware requirements
 
 Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM.
