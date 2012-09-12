@@ -241,11 +241,11 @@ Create the map tiles:
 
 If you have you have used a name other than "planet" on your database, you need to specify it in db/styles/inc/datasource.inc:
 
-    nano /srv/www/route.is/db/styles/inc/datasource.inc
+    nano waymarkedtrails-site/db/styles/inc/datasource.inc
 
 Render tiles:
 
-    python mapgen.py -j 4 -r -d [mydb] -u osm -z 0-17 -c hiking.defstyle /srv/www/route.is/db/styles/hikingmap.xml /var/www/tiles/hiking/
+    python mapgen.py -j 4 -r -d [mydb] -u osm -z 0-17 -c hiking.defstyle waymarkedtrails-site/db/styles/hikingmap.xml /var/www/tiles/hiking/
 
 # Testing your setup
 
