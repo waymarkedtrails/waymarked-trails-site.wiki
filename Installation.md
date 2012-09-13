@@ -18,8 +18,6 @@ FIXME: Add [note about not serving `.git`](http://serverfault.com/questions/1280
 
 Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM.
 
-# Installation
-
 ## General Debian / Linux server setup
 
   1. [Linode getting started](http://library.linode.com/getting-started)
