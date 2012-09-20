@@ -22,4 +22,4 @@ Amir, Siebrand and Nike of Translatewiki have commit access to Waymarked Trails 
 
 ### Making changes to code that impacts translation
 
-If you make changes to the original English message strings, add new messages, or add notes for translators, these need to be included in the English gettext template catalog in `django/locale/qot/LC_MESSAGES/django.po`. From the django directory you issue to following command to update the template: `django-admin makemessages --no-wrap -l qot`. Normally Translatewiki will take care of updating the other language files.
+If you make changes to the original English message strings, add new messages, or add notes for translators, these need to be included in the English gettext template catalog in `django/locale/qot/LC_MESSAGES/django.po`. From the django directory you issue to following command to update the template: `django-admin makemessages --no-wrap --all --no-obsolete`.
