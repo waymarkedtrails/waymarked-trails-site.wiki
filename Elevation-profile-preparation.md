@@ -1,5 +1,5 @@
-## Install dependencies
-For running the elevation profile you will need the following Python packages on your system:
+## Software requirements
+For running the elevation profile you will need the following Python packages:
 * shapely
 * matplotlib
 * geojson
