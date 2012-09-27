@@ -12,7 +12,7 @@ part of the command and need to be preserved). This guide is made for setting up
 
 (FIXME: it isn't always clear which path you have / should have for a command)
 
-FIXME: Add [note about not serving `.git`](http://serverfault.com/questions/128069/how-do-i-prevent-apache-from-serving-the-git-directory)
+FIXME: Add [note about not serving `.git`](http://serverfault.com/questions/128069/how-do-i-prevent-apache-from-serving-the-git-directory) or use git-fs for serving instead.
 
 # Hardware requirements
 
@@ -305,6 +305,17 @@ Your regular Apache setup should also be working by now:
     /etc/init.d/apache2 reload (or ‘start’, if it was off).
 
 # Optional/new features
+
+## Automatic updates
+
+(FIXME: To be done)
+
+Install osmosis:
+    apt-get install osmosis
+
+Set up osmosis for diffs:
+    osmosis --rrii workingDirectory=[diffdirectory]
+    
 
 ## Elevation profile
 
