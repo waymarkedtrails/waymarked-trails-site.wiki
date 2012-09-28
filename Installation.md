@@ -14,7 +14,7 @@ part of the command and need to be preserved). This guide is made for setting up
 
 FIXME: Add [note about not serving `.git`](http://serverfault.com/questions/128069/how-do-i-prevent-apache-from-serving-the-git-directory) or use git-fs for serving instead.
 
-# Hardware requirements
+## Hardware requirements
 
 Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM.
 
@@ -26,7 +26,17 @@ Waymarked Trails is made to work with very high amounts of data, depending on ho
   4. [Set up firewall](http://wiki.debian.org/iptables)
   5. [Django, Apache and mod_wsgi on Debian 6 (Squeeze)](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze)
 
-## Git
+## Various tools
+
+### osmosis
+
+Osmosis is used to convert the OpenStreetMap database dump and to facilitate subsequent updating.
+
+Install osmosis:
+
+    apt-get install osmosis
+
+### Git
 
 WT [can be download as a tarball from Github](https://github.com/lonvia
 /waymarked-trails-site/downloads). However, to keep the software up to date,
@@ -204,20 +214,22 @@ Import planet/excerpt using osgende:
 
 Because of ON_ERROR_STOP=1 these commands will abort as soon as there is an
 error (which there will hopefully not be). If you do something wrong here you
-can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: Cubersome way to handle authentication)) and start over again at `createdb`.
+can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: Cumbersome way to handle authentication)) and start over again at `createdb`.
 
     cd osgende/tools/dumper
     createdb -U osm [mydb]
     psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/postgis.sql
     psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
     psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f schema_setup.sql
-    bzcat [your_download.osm.bz2] | python import_osm.py -d [mydb] -u osm -t /tmp
+    osmosis --read-pbf file=[your_download.pbf] --write-xml file=- | python import_osm.py -d [mydb] -u osm -t /tmp
     psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f index_setup.sql
     psql -U osm -d [mydb]
-        CREATE SCHEMA admin;        
+        CREATE SCHEMA admin;
         CREATE SCHEMA hiking;
         CREATE EXTENSION pg_trgm;
         \q
+
+From osmosis 0.41 you can speed up the .pbf import by using `--read-pbf-fast` with `workers=4` according to how many processor cores you have available on your hardware.
 
 (FIXME: Can the psql commands above be merged into one command?)
 
@@ -306,17 +318,30 @@ Your regular Apache setup should also be working by now:
 
 # Optional/new features
 
-## Automatic updates
+## Updates
 
 (FIXME: To be done)
 
-Install osmosis:
-    apt-get install osmosis
-
 Set up osmosis for diffs:
-    osmosis --rrii workingDirectory=[diffdirectory]
-    
 
+    mkdir osmdiffs
+    osmosis --rrii workingDirectory=osmdiffs
+
+Change to desired interval (minutely, hourly or daily):
+
+    nano osmdiffs/configuration.txt
+
+Make and state file (state.txt) for your initial database at [toolserver.org](http://toolserver.org/~mazder/replicate-sequences/)
+
+Make diff file from last state:
+
+    osmosis --rri osmdiffs --simc --wxc diffile.osc
+
+    python osgende/tools/dumper/import_osm.py -d [mydb] -u osm -m 10000000 -t /tmp diffile.osc
+    cd waymarkedtrails-site/db/src
+    python makedb.py -j 4 -d [mydb] -u osm hiking update
+    python osgende/tools/mapnik/mapgen.py -j 4 -r -d [mydb] -u osm -z 0-17 -q hiking.defstyle -c hiking.changed_objects waymarkedtrails-site/db/styles/hikingmap.xml /var/www/tiles/hiking/
+    
 ## Elevation profile
 
 The elevation profile is currently under development at WNRI/route.is.
