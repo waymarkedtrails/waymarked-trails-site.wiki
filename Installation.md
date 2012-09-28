@@ -337,10 +337,16 @@ Make diff file from last state:
 
     osmosis --rri osmdiffs --simc --wxc diffile.osc
 
+Do the update:
+
     python osgende/tools/dumper/import_osm.py -d [mydb] -u osm -m 10000000 -t /tmp diffile.osc
     cd waymarkedtrails-site/db/src
     python makedb.py -j 4 -d [mydb] -u osm hiking update
     python osgende/tools/mapnik/mapgen.py -j 4 -r -d [mydb] -u osm -z 0-17 -q hiking.defstyle -c hiking.changed_objects waymarkedtrails-site/db/styles/hikingmap.xml /var/www/tiles/hiking/
+
+Add timestamp to last_update:
+
+    grep timestamp osmdiffs/state.txt | sed 's:timestamp=::;s:\\::g' > waymarkedtrails-site/last_update
     
 ## Elevation profile
 
