@@ -16,6 +16,8 @@ FIXME: Add [note about not serving `.git`](http://serverfault.com/questions/1280
 
 FIXME: Add index: create index idx_relation_member on relation_members(member_type,member_id);
 
+FIXME: Add link to elevation data conversion
+
 ## Hardware requirements
 
 Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM.
