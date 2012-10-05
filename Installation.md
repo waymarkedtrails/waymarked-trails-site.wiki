@@ -354,7 +354,7 @@ Add timestamp to last_update:
     
 ## Elevation profile
 
-The elevation profile is currently under development at WNRI/route.is.
+To make elevation profiles, you need a digital elevation model (DEM), see [[elevation profile preparation]] for more information.
 
 Requirements:
 
