@@ -12,11 +12,7 @@ part of the command and need to be preserved). This guide is made for setting up
 
 FIXME: it isn't always clear which path you have / should have for a command
 
-FIXME: Add [note about not serving `.git`](http://serverfault.com/questions/128069/how-do-i-prevent-apache-from-serving-the-git-directory) or use git-fs for serving instead.
-
 FIXME: Add index: create index idx_relation_member on relation_members(member_type,member_id);
-
-FIXME: Add link to elevation data conversion
 
 ## Hardware requirements
 
@@ -94,15 +90,6 @@ Install osgende:
     git clone https://github.com/lonvia/osgende.git
     pip install osgende/
 
-## Mapnik
-
-WT requires a version of Mapnik customised by @lonvia (see diff at below URL). As such we need to download the customised source, install dependencies, build and install Mapnik.
-
-1. Download with git: `git clone https://github.com/lonvia/mapnik.git`
-
-2. Install dependencies: `apt-get install libfreetype6-dev libxml2-dev libltdl-dev libpng-dev libtiff-dev libproj-dev libicu-dev libboost-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev libboost-thread-dev libboost-python-dev libboost-program-options-dev libsqlite3-dev`.
-3. Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md): `./configure && make && make install`.
-
 ## PostgreSQL and add-ons
 
 PostgreSQL is the database used to serve information about the routes and render
@@ -124,9 +111,21 @@ type-geometry-does-not-exist):
 
     ldconfig
 
+## Mapnik
+
+WT requires a version of Mapnik customised by @lonvia (see diff at below URL). As such we need to download the customised source, install dependencies, build and install Mapnik.
+
+1. Download with git: `git clone https://github.com/lonvia/mapnik.git`
+
+2. Install dependencies: `apt-get install libfreetype6-dev libxml2-dev libltdl-dev libpng-dev libtiff-dev libproj-dev libicu-dev libboost-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev libboost-thread-dev libboost-python-dev libboost-program-options-dev libsqlite3-dev`.
+
+3. Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md): `./configure && make && make install`.
+
 ## Install Waymarked Trails
 
-Now we have prepared all the dependencies for WT and can download the Code for Waymarked trails itself.
+If you are installing for production/staging, you might want to use [these](http://stackoverflow.com/questions/3838727/git-post-receive-hook-for-website-staging) [guides](http://toroid.org/ams/git-website-howto) to setup a post-receive hook so that you can push your changes and have them automatically deployed. To push to a vagrant instance you need to [get the ssh config](https://groups.google.com/forum/?fromgroups=#!topic/vagrant-up/B5WIfDcIRtE), and [configure ssh to use the insecure key](http://superuser.com/questions/232373/tell-git-which-private-key-to-use).
+
+Now we have prepared all the dependencies for WT and can download the code for Waymarked Trails itself.
 For testing and debugging you can clone the git repository into an arbitrary folder and run django-admin to start a webserver at port 8000 (see next major paragraph). For a production machine you'd probably want to use an apache server and install WT inside `/srv/www` or `/var/www` ([we'll use `/srv` because it is independent of the package manager](http://www.eyrie.org/~eagle/notes/debian/server.html)):
 
 Prepare installation directory:
