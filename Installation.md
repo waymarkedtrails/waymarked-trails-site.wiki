@@ -30,23 +30,13 @@ Waymarked Trails is made to work with very high amounts of data, depending on ho
 
 ## Various tools
 
-### osmosis
+    apt-get install osmosis git
 
 Osmosis is used to convert the OpenStreetMap database dump and to facilitate subsequent updating.
-
-Install osmosis:
-
-    apt-get install osmosis
-
-### Git
 
 WT [can be download as a tarball from Github](https://github.com/lonvia
 /waymarked-trails-site/downloads). However, to keep the software up to date,
 and/or contribute to it, git is recommended.
-
-Install git:
-
-    apt-get install git
 
 The [Github guide](http://help.github.com/linux-set-up-git/#_set_up_ssh_keys)
 is good for setting up git. Do the “Set up SSH keys” and “Set up your info”
@@ -77,7 +67,9 @@ simple URLs per locale, such as hiking.lonvia.de/ru.
 
 Install Django:
 
-    apt-get install python-django
+    apt-get install python-django gettext
+
+gettext is used by django for translation, and should have been a dependency of django.
 
 Install add-ons:
 
@@ -125,40 +117,43 @@ WT requires a version of Mapnik customised by @lonvia (see diff at below URL). A
 
 ## Install Waymarked Trails
 
+FIXME: Make cloning of normal repository to user home directory (or vagrant directory when using vagrant first step. Testing with django after postgresql and the like, bare repository somewhere in between or after testing with django.
+
 If you are installing for production/staging, you might want to use [these](http://stackoverflow.com/questions/3838727/git-post-receive-hook-for-website-staging) [guides](http://toroid.org/ams/git-website-howto) to setup a post-receive hook so that you can push your changes and have them automatically deployed. To push to a vagrant instance you need to [get the ssh config](https://groups.google.com/forum/?fromgroups=#!topic/vagrant-up/B5WIfDcIRtE), and [configure ssh to use the insecure key](http://superuser.com/questions/232373/tell-git-which-private-key-to-use).
 
 Now we have prepared all the dependencies for WT and can download the code for Waymarked Trails itself.
 For testing and debugging you can clone the git repository into an arbitrary folder and run django-admin to start a webserver at port 8000 (see next major paragraph). For a production machine you'd probably want to use an apache server and install WT inside `/srv/www` or `/var/www` ([we'll use `/srv` because it is independent of the package manager](http://www.eyrie.org/~eagle/notes/debian/server.html)):
 
+Make your bare repository to push to:
+
+    git clone --bare https://github.com/lonvia/waymarked-trails-site.git
+
 Prepare installation directory:
 
-    mkdir /srv/www
+    mkdir -m 2775 -p /srv/www/wt-test
 
-Give apache access to the web server directory:
+Own the new directory:
 
-    chown -R www-data.www-data /srv/www
+    chown -R [youruser].[yourgroup] /srv/www/wt-test
 
-You might want to follow [these
-instructions](http://serverfault.com/a/65416/118270) for a good scheme for
-permissions, using pam-umask and [these
-intructions](http://wiki.debian.org/DebianDesktopHowTo) for the umask part. If
-you do not follow the permissions scheme you will most likely have to change
-ownership on the git repository to be downloaded in the next step.
+The git repository of WT does not contain the compiled locales necessary for internationalisation to work (see [[Translation]]), an therefore we will compile the locales as the last step in the post-receive hook.
 
-Download code (use your fork, if you made one):
+Add the hook (FIXME: This is too long now, should go in file):
 
-    git clone git@github.com:lonvia/waymarked-trails-site.git
-
-Rename your repository / site directory:
-
-    mv waymarked-trails-site [mydomain.com]
-
-Set up git to ignore file permission changes:
+    cat > hooks/post-receive
+    #!/bin/sh
+    GIT_WORK_TREE=/srv/www/wt-test git checkout -f
+    cd /srv/www/wt-test/django
+    django-admin compilemessages
+    sudo /etc/init.d/apache2 restart
+    chmod +x hooks/post-receive
+    
+(FIXME: Is this necessary?) Set up git to ignore file permission changes:
 
     git config core.filemode false
 
-If you’ve installed from your fork, you can add remote (“upstream") for the main
-repository, so:
+(FIXME: We need another step where you make your local or local on server repository) If you’ve installed from your fork, you can add remote (“upstream") for the main
+repository to your local repository, so:
 
     git remote add upstream git@github.com:lonvia/waymarked-trails-site.git
 
@@ -166,7 +161,7 @@ repository, so:
 
 You should look through and edit `django/src/routemap/common/settings.py` and
 the settings files for those route categories that you are going to use.
-You can define your own local common settings in 
+You can define your own local common (FIXME: not route category spcific settings?) settings in 
 `django/src/routemap/common/settings_local.py` to prevent conflict when upgrading WT.
 Although the [secret key](https://docs.djangoproject.com/en/1.4/ref/settings
 /#secret-key) is only needed when the admin interface is enabled, django
@@ -175,21 +170,12 @@ will complain, and you might need it in the future. You may generate a random
 
     < /dev/urandom tr -dc [:graph:] | head -c40
 
-### Compile locales
-
-The git repository of WT does not contain the compiled locales necessary for internationalisation to work (see [[Translation]]).
-
-    cd django
-    django-admin compilemessages
-
-If you add the above lines to `.git/hooks/post-merge` the locales will automatically compile after a merge. Compiled locale files are ignored in .gitignore, so you need not worry about them if you want to push changes in git.
-
 ### Write fake update date
 
 Normally the correct update date is written by the script that extracts data
 from OSM, but as that part isn't covered by this guide yet, we make a fake date stamp:
 
-    echo 2011-12-12T12:12:12Z > /srv/www/[mydomain.com]/last_update
+    echo 2011-11-11T11:11:11Z > /srv/www/wt-test/last_update
 
 ### Set up the databases
 
@@ -200,7 +186,7 @@ Create super users for PostgreSQL, including [you]r user:
     createuser -s [you]
     exit
 
-Allow yourself to access the DB as osm by adding the following lines to
+Allow yourself access to the DB as osm by adding the following lines to
 ‘/etc/postgresql/9.1/main/pg_hba.conf’ and commenting out the first default rule (`#local    all        all    peer`, FIXME: This is likely to be bad advice):
 
     # osm access
@@ -222,13 +208,13 @@ error (which there will hopefully not be). If you do something wrong here you
 can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: Cumbersome way to handle authentication)) and start over again at `createdb`.
 
     cd osgende/tools/dumper
-    createdb -U osm [mydb]
-    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/postgis.sql
-    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
-    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f schema_setup.sql
-    osmosis --read-pbf file=[your_download.pbf] --write-xml file=- | python import_osm.py -d [mydb] -u osm -t /tmp
-    psql -v ON_ERROR_STOP=1 -U osm -d [mydb] -f index_setup.sql
-    psql -U osm -d [mydb]
+    createdb -U osm planet
+    psql -v ON_ERROR_STOP=1 -U osm -d planet -f /usr/share/postgresql/9.1/contrib/postgis-1.5/postgis.sql
+    psql -v ON_ERROR_STOP=1 -U osm -d planet -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
+    psql -v ON_ERROR_STOP=1 -U osm -d planet -f schema_setup.sql
+    osmosis --read-pbf file=[your_download.pbf] --write-xml file=- | python import_osm.py -d planet -u osm -t /tmp
+    psql -v ON_ERROR_STOP=1 -U osm -d planet -f index_setup.sql
+    psql -U osm -d planet
         CREATE SCHEMA admin;
         CREATE SCHEMA hiking;
         CREATE EXTENSION pg_trgm;
