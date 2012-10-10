@@ -12,9 +12,7 @@ part of the command and need to be preserved).
 
 This guide is made for setting up one theme (hiking), you'll have to repeat some steps to set up for several themes.
 
-FIXME: it isn't always clear which path you have / should have for a command
-
-FIXME: Add index: create index idx_relation_member on relation_members(member_type,member_id);
+FIXME: is it always clear which path you have / should have for a command?
 
 ## Hardware requirements
 
@@ -205,7 +203,7 @@ Import planet/excerpt using osgende:
 
 Because of ON_ERROR_STOP=1 these commands will abort as soon as there is an
 error (which there will hopefully not be). If you do something wrong here you
-can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: Cumbersome way to handle authentication)) and start over again at `createdb`.
+can drop the planet database (`dropdb planet` using the `postgres` user (FIXME: Cumbersome way to handle authentication)) and start over again at `createdb`.
 
     cd osgende/tools/dumper
     createdb -U osm planet
@@ -218,18 +216,17 @@ can drop the planet database (`dropdb [mydb]` using the `postgres` user (FIXME: 
         CREATE SCHEMA admin;
         CREATE SCHEMA hiking;
         CREATE EXTENSION pg_trgm;
+        CREATE INDEX idx_relation_member on relation_members(member_type,member_id);
         \q
 
 From osmosis 0.41 you can speed up the .pbf import by using `--read-pbf-fast` with `workers=4` according to how many processor cores you have available on your hardware.
 
-(FIXME: Can the psql commands above be merged into one command?)
-
 Create the derived tables:
 
     cd waymarked-trails/db/src
-    PYTHONPATH=. python makedb.py -d [mydb] -u osm admin create
-    PYTHONPATH=. python makedb.py -d [mydb] -u osm hiking create
-    PYTHONPATH=. python makedb.py -d [mydb] -u osm -j 4 hiking import
+    PYTHONPATH=. python makedb.py -d planet -u osm admin create
+    PYTHONPATH=. python makedb.py -d planet -u osm hiking create
+    PYTHONPATH=. python makedb.py -d planet -u osm -j 4 hiking import
 
 The "-j" option on the last command specifies number of threads, which you should adjust to the number of processor cores available to you. You may list your number of cores so:
 
@@ -246,7 +243,7 @@ If you have you have used a name other than "planet" on your database, you need 
 
 Render tiles:
 
-    python mapgen.py -j 4 -r -d [mydb] -u osm -z 0-17 -c hiking.defstyle waymarkedtrails-site/db/styles/hikingmap.xml /var/www/tiles/hiking/
+    python mapgen.py -j 4 -r -d planet -u osm -z 0-17 -c hiking.defstyle waymarkedtrails-site/db/styles/hikingmap.xml /var/www/tiles/hiking/
 
 # Testing your setup
 
@@ -330,10 +327,10 @@ Make diff file from last state:
 
 Do the update:
 
-    python osgende/tools/dumper/import_osm.py -d [mydb] -u osm -m 10000000 -t /tmp diffile.osc
+    python osgende/tools/dumper/import_osm.py -d planet -u osm -m 10000000 -t /tmp diffile.osc
     cd waymarkedtrails-site/db/src
-    python makedb.py -j 4 -d [mydb] -u osm hiking update
-    python osgende/tools/mapnik/mapgen.py -j 4 -r -d [mydb] -u osm -z 0-17 -q hiking.defstyle -c hiking.changed_objects waymarkedtrails-site/db/styles/hikingmap.xml /var/www/tiles/hiking/
+    python makedb.py -j 4 -d planet -u osm hiking update
+    python osgende/tools/mapnik/mapgen.py -j 4 -r -d planet -u osm -z 0-17 -q hiking.defstyle -c hiking.changed_objects waymarkedtrails-site/db/styles/hikingmap.xml /var/www/tiles/hiking/
 
 Add timestamp to last_update:
 
