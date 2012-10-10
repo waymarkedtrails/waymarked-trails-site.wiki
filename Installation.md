@@ -8,7 +8,9 @@ information before starting installation with `apt-get update`.
 
 Some values need to be customised by you, these have been wrapped with square brackets, f.
 ex: `[mydomain.com]` (beware that there are also commands where the brackets are
-part of the command and need to be preserved). This guide is made for setting up one theme (hiking), you'll have to repeat some steps to set up for several themes.
+part of the command and need to be preserved).
+
+This guide is made for setting up one theme (hiking), you'll have to repeat some steps to set up for several themes.
 
 FIXME: it isn't always clear which path you have / should have for a command
 
@@ -77,7 +79,7 @@ Install Django:
 
     apt-get install python-django
 
-Install Django with utilities:
+Install add-ons:
 
     pip install django-localeurl markdown
 
@@ -85,9 +87,9 @@ Install Django with utilities:
 
 osgende is a collection of Python scripts used to process OSM data and both when importing the data to postgresql and when Django presents the data. You will need to install the scripts globally, but also keep the originals for later in the install process.
 
-Install osgende:
+Install latest version of osgende:
 
-    git clone https://github.com/lonvia/osgende.git
+    git clone --depth=1 https://github.com/lonvia/osgende.git
     pip install osgende/
 
 ## PostgreSQL and add-ons
