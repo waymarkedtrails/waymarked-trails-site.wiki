@@ -10,7 +10,7 @@ This guide is made for setting up one theme (hiking), you'll have to repeat some
 
 ## Hardware requirements
 
-Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM.
+Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM. However, if you have time to wait for a database import, and do not need to create your own tiles a small server slice or older computer will do.
 
 ## General Debian / Linux server setup
 
@@ -20,7 +20,7 @@ Waymarked Trails is made to work with very high amounts of data, depending on ho
   4. [Set up firewall](http://wiki.debian.org/iptables)
   5. [Django, Apache and mod_wsgi on Debian 6 (Squeeze)](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze)
 
-## Various tools
+## Install required software
 
     apt-get install osmosis git
 
@@ -37,9 +37,9 @@ also want to go on and make a fork of [Waymarked
 Trails](https://github.com/lonvia/waymarked-trails-site) where you work on
 your changes, the github guide will guide you through it.
 
-## Python and Django
+### Python and Django
 
-### Python
+#### Python
 
 Python is the scripting language used to run Django. The base Python package
 will already be installed, but we need the ‘pip’ tool to install the latest
@@ -51,7 +51,7 @@ Install required python tools:
 
 (python-dev is needed by psycopg2 to be installed later on, python-yaml is used for the help pages, python-shapely, python-numpy and python-cairo are required by osgende which we install further on).
 
-### Django
+#### Django
 
 Django is the web framework used for serving the web pages. We also need Markdown for an easy-to-write, easy-to-read lightweight markup language used in Django to format text and make links, and
 [django-localeurl](http://pypi.python.org/pypi/django-localeurl) which enables
@@ -61,26 +61,26 @@ Install Django:
 
     apt-get install python-django gettext
 
-gettext is used by django for translation, and should have been a dependency of django.
+gettext is used by django for translation, and should have been a dependency of django, but for now we need to install it manually.
 
 Install add-ons:
 
     pip install django-localeurl markdown
 
-## osgende
+### osgende
 
-osgende is a collection of Python scripts used to process OSM data and both when importing the data to postgresql and when Django presents the data. You will need to install the scripts globally, but also keep the originals for later in the install process.
+osgende is a collection of Python scripts used to process OSM data both when importing the data to postgresql and when Django presents the data. You will need to install the scripts globally, but also keep the installation directory for later in the install process.
 
 Install latest version of osgende:
 
     git clone --depth=1 https://github.com/lonvia/osgende.git
     pip install osgende/
 
-## PostgreSQL and add-ons
+### PostgreSQL and add-ons
 
 PostgreSQL is the database used to serve information about the routes and render
 overlay tiles. The database is fed by data from OpenStreetMap which is processed
-with osgende.
+with osgende. [Make sure your environment is UTF-8](http://siddhi.blogspot.no/2011/08/setting-up-postgres-on-ubuntu-1004.html).
 
 Install PostgreSQL:
 
@@ -97,81 +97,20 @@ type-geometry-does-not-exist):
 
     ldconfig
 
-## Mapnik
-
-WT requires a version of Mapnik customised by @lonvia (see diff at below URL). As such we need to download the customised source, install dependencies, build and install Mapnik.
-
-1. Download with git: `git clone https://github.com/lonvia/mapnik.git`
-
-2. Install dependencies: `apt-get install libfreetype6-dev libxml2-dev libltdl-dev libpng-dev libtiff-dev libproj-dev libicu-dev libboost-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev libboost-thread-dev libboost-python-dev libboost-program-options-dev libsqlite3-dev`.
-
-3. Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md): `./configure && make && make install`.
-
 ## Install Waymarked Trails
 
-FIXME: Make cloning of normal repository to user home directory (or vagrant directory when using vagrant first step. Testing with django after postgresql and the like, bare repository somewhere in between or after testing with django.
-
-If you are installing for production/staging, you might want to use [these](http://stackoverflow.com/questions/3838727/git-post-receive-hook-for-website-staging) [guides](http://toroid.org/ams/git-website-howto) to setup a post-receive hook so that you can push your changes and have them automatically deployed. To push to a vagrant instance you need to [get the ssh config](https://groups.google.com/forum/?fromgroups=#!topic/vagrant-up/B5WIfDcIRtE), and [configure ssh to use the insecure key](http://superuser.com/questions/232373/tell-git-which-private-key-to-use).
-
 Now we have prepared all the dependencies for WT and can download the code for Waymarked Trails itself.
-For testing and debugging you can clone the git repository into an arbitrary folder and run django-admin to start a webserver at port 8000 (see next major paragraph). For a production machine you'd probably want to use an apache server and install WT inside `/srv/www` or `/var/www`. [We'll use `/srv` because it is independent of the package manager](http://www.eyrie.org/~eagle/notes/debian/server.html)):
+For testing and debugging you can clone the git repository into an arbitrary directory and test with the django development web server. For a production machine you'd probably want to use an Apache server. Here, we first test with the django server, and then set up Apache. In this guide we install to the home directory for testing, thus our WT install path will be `~/waymarkedtrails-site`.
 
-Make your bare repository to push to:
+Download Waymarked Trails:
 
-    git clone --bare https://github.com/lonvia/waymarked-trails-site.git
+    git clone https://github.com/lonvia/waymarked-trails-site.git    
 
-Prepare installation directory:
+### Set up the database
 
-    mkdir -m 2775 -p /srv/www/wt-test
+We are calling the database "planet", but you can name your database as you want, for example based on coverage area.
 
-Own the new directory:
-
-    chown -R [youruser].[yourgroup] /srv/www/wt-test
-
-The git repository of WT does not contain the compiled locales necessary for internationalisation to work (see [[Translation]]), an therefore we will compile the locales as the last step in the post-receive hook.
-
-Add the hook (FIXME: This is too long now, should go in file):
-
-    cat > hooks/post-receive
-    #!/bin/sh
-    GIT_WORK_TREE=/srv/www/wt-test git checkout -f
-    cd /srv/www/wt-test/django
-    django-admin compilemessages
-    sudo /etc/init.d/apache2 restart
-    chmod +x hooks/post-receive
-    
-(FIXME: Is this necessary?) Set up git to ignore file permission changes:
-
-    git config core.filemode false
-
-(FIXME: We need another step where you make your local or local on server repository) If you’ve installed from your fork, you can add remote (“upstream") for the main
-repository to your local repository, so:
-
-    git remote add upstream git@github.com:lonvia/waymarked-trails-site.git
-
-### Edit settings
-
-You should look through and edit `django/src/routemap/common/settings.py` and
-the settings files for those route categories that you are going to use.
-You can define your own local common (FIXME: not route category spcific settings?) settings in 
-`django/src/routemap/common/settings_local.py` to prevent conflict when upgrading WT.
-Although the [secret key](https://docs.djangoproject.com/en/1.4/ref/settings
-/#secret-key) is only needed when the admin interface is enabled, django
-will complain, and you might need it in the future. You may generate a random
-40 character string like so:
-
-    < /dev/urandom tr -dc [:graph:] | head -c40
-
-### Write fake update date
-
-Normally the correct update date is written by the script that extracts data
-from OSM, but as that part isn't covered by this guide yet, we make a fake date stamp:
-
-    echo 2011-11-11T11:11:11Z > /srv/www/wt-test/last_update
-
-### Set up the databases
-
-Create super users for PostgreSQL, including [you]r user:
+Create super users for PostgreSQL, including your user:
 
     sudo su postgres
     createuser -s osm
@@ -187,7 +126,7 @@ Allow yourself access to the DB as osm by adding the following lines to
 
 Restart PostgreSQL to take into account access changes:
 
-    /etc/init.d/postgresql restart
+    service postgresql restart
 
 Get the planet.osm or an extract for your area from [one of the mirrors](http://wiki.openstreetmap.org/wiki/Planet.osm) (you can get the .pbf version, but will then have to convert it to XML using osmosis. Output can be piped directly).:
 
@@ -217,7 +156,7 @@ From osmosis 0.41 you can speed up the .pbf import by using `--read-pbf-fast` wi
 
 Create the derived tables:
 
-    cd /srv/www/wt-test/db/src
+    cd db/src
     PYTHONPATH=. python makedb.py -d planet -u osm admin create
     PYTHONPATH=. python makedb.py -d planet -u osm hiking create
     PYTHONPATH=. python makedb.py -d planet -u osm -j 4 hiking import
@@ -226,41 +165,83 @@ The "-j" option on the last command specifies number of threads, which you shoul
 
     grep processor /proc/cpuinfo | wc -l
 
-Create the map tiles:
+### Edit settings
 
-    mkdir -m 2775 -p /srv/www/tiles/hiking
-    chown -R vagrant.vagrant /srv/www/tiles
-    cd osgende/tools/mapnik/
+You should look through and edit `django/src/routemap/common/settings.py` and
+the settings files for those route categories that you are going to use.
+You can define your own local common (FIXME: what about route category specific settings?) settings in 
+`django/src/routemap/common/settings_local.py` to prevent conflict when upgrading WT.
+Although the [secret key](https://docs.djangoproject.com/en/1.4/ref/settings
+/#secret-key) is only needed when the admin interface is enabled, django
+will complain, and you might need it in the future. You may generate a random
+40 character string like so:
 
-If you have you have used a name other than "planet" on your database, you need to specify it in `db/styles/inc/datasource.inc`.
+    < /dev/urandom tr -dc [:graph:] | head -c40
 
-Render tiles:
+### Make update stamp
 
-    python mapgen.py -j 4 -r -d planet -u osm -z 0-17 -c hiking.defstyle /srv/www/wt-test/db/styles/hikingmap.xml /srv/www/tiles/hiking/
+Normally the correct update date is written by the script that updates the database, which isn't part of the software package, so to begin we manually make a date stamp (use your date):
 
-# Testing your setup
+    echo 2011-11-11T11:11:11Z > last_update
+
+## Test your setup
 
 If everything is set up correctly you should now be able to test your setup
 with the Django built in web server on port 8000:
 
-    PYTHONPATH=/srv/www/wt-test/django/src:/srv/www/wt-test/django/contrib django-admin runserver --settings=routemap.hiking.settings 0.0.0.0:8000
+    PYTHONPATH=~/waymarkedtrails-site/django/src:~/waymarkedtrails-site/django/contrib django-admin runserver --settings=routemap.hiking.settings 0.0.0.0:8000
 
 The built in webserver will take into account changes you do to the code
 immediately, and you should be able to run it without being root. 
-Tiles are served from open
 
-# Apache Server setup
+## Set up for production
+
+A production environment requires some more software and setup such as a proper web server, a mechanism to push changes, and a mechanism for updating.
+
+### Prepare website directory
+
+We'll set up your installation so that you can push changes to it with git (see [stackoverflow.com] (http://stackoverflow.com/questions/3838727/git-post-receive-hook-for-website-staging) and [toroid.org](http://toroid.org/ams/git-website-howto) for reference):
+
+Make your bare repository to push to (from home directory):
+
+    git clone --bare https://github.com/lonvia/waymarked-trails-site.git
+
+Prepare installation directory:
+
+    mkdir -m 2775 -p /srv/www/wt-test
+
+Own the new directory:
+
+    chown -R [youruser].[yourgroup] /srv/www/wt-test
+
+Add the a post-receive hook so that the website is updated after we push (FIXME: This is too long now, should go in file):
+
+    cat > waymarked-trails-site.git/hooks/post-receive
+    #!/bin/sh
+    GIT_WORK_TREE=/srv/www/wt-test git checkout -f
+    cd /srv/www/wt-test/django
+    django-admin compilemessages
+    sudo service apache2 restart
+    
+    chmod +x hooks/post-receive
+    
+The git repository of WT does not contain the compiled locales necessary for internationalisation to work (see [[Translation]]), and therefore they are compiled in the post-receive hook.
+
+Set up git to ignore file permission changes (FIXME: Is this necessary?):
+
+    git config core.filemode false
+
+You can now set up your bare repository (in your home directory) as remote, and each time you push to it, it will update the website directory and restart the web server. You can either use the repository that you cloned for such purposes, or delete it.
+
+### Apache web server
 
 See [Apache 2 webserver on Debian 6](http://library.linode.com/web-
 servers/apache/installation/debian-6-squeeze) for basic Apache setup.
 
 WT provides apache configuration files, but can be used with other web servers
-supported by Django (for example Nginx), and tested with the Python testing
-web server. Apache with python and
+supported by Django (for example Nginx). Apache with python and
 [mod_wsgi](https://docs.djangoproject.com/en/1.4/topics/install/#install-
 apache-and-mod-wsgi) support is used in this guide.
-
-### Install Apache
 
 Install Apache and support packages:
 
@@ -270,7 +251,7 @@ Linode users can tune Apache according to [“Hosting a Website” linode
 guide](http://library.linode.com/hosting-website#sph_optimizing-apache-
 for-a-linode-512).
 
-### Set up apache
+#### Set up apache
 
 You need to configure Apache for your site, the more common way is to set up a
 Virtual Environment. Base your configuration on the [Django, Apache, mod_wsgi
@@ -298,13 +279,44 @@ Enable the rewrite module:
 
 Your regular Apache setup should also be working by now:
 
-    /etc/init.d/apache2 restart (or ‘start’, if it was off).
+    service apache2 restart
 
-# Optional/new features
+### Render your own tiles
 
-## Updates
+With the setup until now, you have used tiles from the Waymarked Trails project.
 
-(FIXME: To be done)
+#### Install mapnik
+
+WT requires a version of Mapnik customised by @lonvia (see diff at below URL). As such we need to download the customised source, install dependencies, build and install Mapnik.
+
+Download with git:
+
+    git clone https://github.com/lonvia/mapnik.git
+
+Install dependencies:
+
+    apt-get install libfreetype6-dev libxml2-dev libltdl-dev libpng-dev libtiff-dev libproj-dev libicu-dev libboost-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev libboost-thread-dev libboost-python-dev libboost-program-options-dev libsqlite3-dev`.
+
+Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md):
+    ./configure && make && make install
+
+#### Render the tiles
+
+Prepare the tile directory:
+
+    mkdir -m 2775 -p /srv/www/tiles/hiking
+    chown -R vagrant.vagrant /srv/www/tiles
+    cd osgende/tools/mapnik/
+
+If you have you have used a name other than "planet" on your database, you need to specify it in `db/styles/inc/datasource.inc`.
+
+Render:
+
+    python mapgen.py -j 4 -r -d planet -u osm -z 0-17 -c hiking.defstyle /srv/www/wt-test/db/styles/hikingmap.xml /srv/www/tiles/hiking/
+
+### Updates
+
+(FIXME: Draft. Make your own script.)
 
 Set up osmosis for diffs:
 
@@ -315,7 +327,7 @@ Change to desired interval (minutely, hourly or daily):
 
     nano osmdiffs/configuration.txt
 
-Make and state file (state.txt) for your initial database at [toolserver.org](http://toolserver.org/~mazder/replicate-sequences/)
+Make state file (state.txt) for your initial database at [toolserver.org](http://toolserver.org/~mazder/replicate-sequences/).
 
 Make diff file from last state:
 
@@ -326,13 +338,14 @@ Do the update:
     python osgende/tools/dumper/import_osm.py -d planet -u osm -m 10000000 -t /tmp diffile.osc
     cd waymarkedtrails-site/db/src
     python makedb.py -j 4 -d planet -u osm hiking update
-    python osgende/tools/mapnik/mapgen.py -j 4 -r -d planet -u osm -z 0-17 -q hiking.defstyle -c hiking.changed_objects waymarkedtrails-site/db/styles/hikingmap.xml /var/www/tiles/hiking/
+    python osgende/tools/mapnik/mapgen.py -j 4 -r -d planet -u osm -z 0-17 -q hiking.defstyle -c hiking.changed_objects /srv/www/wt-test/db/styles/hikingmap.xml /var/www/tiles/hiking/
 
 Add timestamp to last_update:
 
-    grep timestamp osmdiffs/state.txt | sed 's:timestamp=::;s:\\::g' > waymarkedtrails-site/last_update
+    grep timestamp osmdiffs/state.txt | sed 's:timestamp=::;s:\\::g' > /srv/www/wt-test/waymarkedtrails-site/last_update
     
-## Elevation profile
+## New features not in production
+### Elevation profile
 
 To make elevation profiles, you need a digital elevation model (DEM), see [[elevation profile preparation]] for more information.
 
