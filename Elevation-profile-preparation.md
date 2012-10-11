@@ -1,5 +1,6 @@
 ## Software requirements
 For running the elevation profile you will need the following Python packages:
+
 * shapely
 * matplotlib
 * geojson
@@ -8,7 +9,7 @@ For running the elevation profile you will need the following Python packages:
 * scipy
 * gdal
 
-All packages can be installed with pip or apt-get. 
+These have all been installed if you have followed the installation guide, and most can be installed with apt-get, if not with pip.
 
 ## Create elevation DEM data
 The elevation profiles are tested with ASTER elevation data. You can download ASTER data at:
