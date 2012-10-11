@@ -6,13 +6,7 @@ You become super user by prefixing your commands with `sudo `, or by changing to
 the superuser with `sudo su`. You should also update your repository
 information before starting installation with `apt-get update`.
 
-Some values need to be customised by you, these have been wrapped with square brackets, f.
-ex: `[mydomain.com]` (beware that there are also commands where the brackets are
-part of the command and need to be preserved).
-
 This guide is made for setting up one theme (hiking), you'll have to repeat some steps to set up for several themes.
-
-FIXME: is it always clear which path you have / should have for a command?
 
 ## Hardware requirements
 
@@ -120,7 +114,7 @@ FIXME: Make cloning of normal repository to user home directory (or vagrant dire
 If you are installing for production/staging, you might want to use [these](http://stackoverflow.com/questions/3838727/git-post-receive-hook-for-website-staging) [guides](http://toroid.org/ams/git-website-howto) to setup a post-receive hook so that you can push your changes and have them automatically deployed. To push to a vagrant instance you need to [get the ssh config](https://groups.google.com/forum/?fromgroups=#!topic/vagrant-up/B5WIfDcIRtE), and [configure ssh to use the insecure key](http://superuser.com/questions/232373/tell-git-which-private-key-to-use).
 
 Now we have prepared all the dependencies for WT and can download the code for Waymarked Trails itself.
-For testing and debugging you can clone the git repository into an arbitrary folder and run django-admin to start a webserver at port 8000 (see next major paragraph). For a production machine you'd probably want to use an apache server and install WT inside `/srv/www` or `/var/www` ([we'll use `/srv` because it is independent of the package manager](http://www.eyrie.org/~eagle/notes/debian/server.html)):
+For testing and debugging you can clone the git repository into an arbitrary folder and run django-admin to start a webserver at port 8000 (see next major paragraph). For a production machine you'd probably want to use an apache server and install WT inside `/srv/www` or `/var/www`. [We'll use `/srv` because it is independent of the package manager](http://www.eyrie.org/~eagle/notes/debian/server.html)):
 
 Make your bare repository to push to:
 
@@ -223,7 +217,7 @@ From osmosis 0.41 you can speed up the .pbf import by using `--read-pbf-fast` wi
 
 Create the derived tables:
 
-    cd waymarked-trails/db/src
+    cd /srv/www/wt-test/db/src
     PYTHONPATH=. python makedb.py -d planet -u osm admin create
     PYTHONPATH=. python makedb.py -d planet -u osm hiking create
     PYTHONPATH=. python makedb.py -d planet -u osm -j 4 hiking import
@@ -234,23 +228,22 @@ The "-j" option on the last command specifies number of threads, which you shoul
 
 Create the map tiles:
 
-    mkdir /var/www/tiles/hiking
+    mkdir -m 2775 -p /srv/www/tiles/hiking
+    chown -R vagrant.vagrant /srv/www/tiles
     cd osgende/tools/mapnik/
 
-If you have you have used a name other than "planet" on your database, you need to specify it in db/styles/inc/datasource.inc:
-
-    nano waymarkedtrails-site/db/styles/inc/datasource.inc
+If you have you have used a name other than "planet" on your database, you need to specify it in `db/styles/inc/datasource.inc`.
 
 Render tiles:
 
-    python mapgen.py -j 4 -r -d planet -u osm -z 0-17 -c hiking.defstyle waymarkedtrails-site/db/styles/hikingmap.xml /var/www/tiles/hiking/
+    python mapgen.py -j 4 -r -d planet -u osm -z 0-17 -c hiking.defstyle /srv/www/wt-test/db/styles/hikingmap.xml /srv/www/tiles/hiking/
 
 # Testing your setup
 
 If everything is set up correctly you should now be able to test your setup
 with the Django built in web server on port 8000:
 
-    PYTHONPATH=/srv/www/[mydomain.com]/django/src:/srv/www/[mydomain.com]/django/contrib django-admin.py runserver --settings=routemap.hiking.settings 0.0.0.0:8000
+    PYTHONPATH=/srv/www/wt-test/django/src:/srv/www/wt-test/django/contrib django-admin runserver --settings=routemap.hiking.settings 0.0.0.0:8000
 
 The built in webserver will take into account changes you do to the code
 immediately, and you should be able to run it without being root. 
@@ -281,10 +274,9 @@ for-a-linode-512).
 
 You need to configure Apache for your site, the more common way is to set up a
 Virtual Environment. Base your configuration on the [Django, Apache, mod_wsgi
-guide](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze) and be sure to use the following line where you call
-upon the apache settings distributed with WT:
+guide](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze) and be sure to use the following line where you call upon the apache settings distributed with WT:
 
-    WSGIScriptAlias / /srv/www/[mydomain.com]/django/apache/django_hiking.wsgi
+    WSGIScriptAlias / /srv/www/wt-test/django/apache/django_hiking.wsgi
 
 To serve your own tiles you also need to add rewrite rules (the directories of higher zoomlevels are split to avoid having too many files per subdirectory) and alias for the tiles (since they are outside django directories) to the virtual environment.
 
@@ -298,11 +290,15 @@ Disable default config:
 
 Enable your virtual environment config:
 
-    a2ensite [mydomain.com]
+    a2ensite wt-test
+
+Enable the rewrite module:
+
+    a2enmod rewrite
 
 Your regular Apache setup should also be working by now:
 
-    /etc/init.d/apache2 reload (or ‘start’, if it was off).
+    /etc/init.d/apache2 restart (or ‘start’, if it was off).
 
 # Optional/new features
 
