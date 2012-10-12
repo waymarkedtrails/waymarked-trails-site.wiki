@@ -118,7 +118,7 @@ Create super users for PostgreSQL, including your user:
     exit
 
 Allow yourself access to the DB as osm by adding the following lines to
-‘/etc/postgresql/9.1/main/pg_hba.conf’ and commenting out the first default rule (`#local    all        all    peer`, FIXME: This is likely to be bad advice):
+`/etc/postgresql/9.1/main/pg_hba.conf` and commenting out the first default rule (`#local    all        all    peer`, FIXME: This is likely to be bad advice):
 
     # osm access
     local   all             osm                                     trust
