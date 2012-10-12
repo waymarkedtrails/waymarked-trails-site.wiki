@@ -221,7 +221,7 @@ Add the a post-receive hook so that the website is updated after we push (FIXME:
     GIT_WORK_TREE=/srv/www/wt-test git checkout -f
     cd /srv/www/wt-test/django
     django-admin compilemessages
-    sudo service apache2 restart
+    sudo service apache2 reload
     
     chmod +x waymarked-trails-site.git/hooks/post-receive
     
@@ -231,7 +231,7 @@ Set up git to ignore file permission changes (FIXME: Is this necessary?):
 
     git config core.filemode false
 
-You can now set up your bare repository (in your home directory) as remote, and each time you push to it, it will update the website directory and restart the web server. You can either use the repository that you cloned for such purposes, or delete it.
+You can now set up your bare repository (in your home directory) as remote, and each time you push to it, it will update the website directory and reload the web server. You can either use the repository that you cloned for such purposes, or delete it.
 
 ### Apache web server
 
