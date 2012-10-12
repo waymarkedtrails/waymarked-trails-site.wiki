@@ -223,7 +223,7 @@ Add the a post-receive hook so that the website is updated after we push (FIXME:
     django-admin compilemessages
     sudo service apache2 restart
     
-    chmod +x hooks/post-receive
+    chmod +x waymarked-trails-site.git/hooks/post-receive
     
 The git repository of WT does not contain the compiled locales necessary for internationalisation to work (see [[Translation]]), and therefore they are compiled in the post-receive hook.
 
