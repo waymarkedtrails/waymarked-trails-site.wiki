@@ -204,7 +204,7 @@ We'll set up your installation so that you can push changes to it with git (see 
 
 Make your bare repository to push to (from home directory):
 
-    git clone --bare https://github.com/lonvia/waymarked-trails-site.git
+    git clone --bare waymarked-trails-site
 
 Prepare installation directory:
 
