@@ -4,15 +4,17 @@ We have made a vagrant box for testing and development of Waymarked Trails (and 
 
 ## Setup
 
-1. [Install vagrant](http://vagrantup.com/v1/docs/getting-started/index.html).
+[Install vagrant](http://vagrantup.com/v1/docs/getting-started/index.html).
 
-2. Add the Waymarked Trails box:
+Add the Waymarked Trails box:
 
-    vagrant box add waymarkedtrails [URL to come]
+    vagrant box add wt http://dl.dropbox.com/u/234927/quantal32-wt.box
 
-3. Make and start your own box:
+Make and start your own box:
 
-    vagrant init waymarkedtrails
+    mkdir wt-test
+    cd wt-test
+    vagrant init wt
     vagrant up
 
 ## Use
