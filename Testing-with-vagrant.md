@@ -10,6 +10,8 @@ Add the Waymarked Trails box:
 
     vagrant box add wt http://dl.dropbox.com/u/234927/quantal32-wt.box
 
+At the moment the box is 2 GB in boxed form.
+
 Make and start your own box:
 
     mkdir wt-test
