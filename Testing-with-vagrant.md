@@ -19,13 +19,13 @@ Make and start your own box:
 
 ## Use
 
-Your box is now up and running, and with the default port forwarding you can access your own personal Waymarked Trails installation with your web browser at http://localhost:4567
+Your box is now up and running, and with the default port forwarding you can access your own personal Waymarked Trails installation with your web browser at <http://localhost:4567>
 
 To tweak it you simply log in to the server with:
 
     vagrant ssh
 
-From there you can also start the Django development web server (see [Installation](https://github.com/lonvia/waymarked-trails-site/wiki/Installation)) which will have serve the site with address http://localhost:8080
+From there you can also start the Django development web server (see [Installation](https://github.com/lonvia/waymarked-trails-site/wiki/Installation)) which will have serve the site with address <http://localhost:8080>
 
 ### Updates
 
