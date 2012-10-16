@@ -58,6 +58,10 @@ To commit and push every time you want to see your changes can be quite time con
     sudo a2ensite wt-test-vagrant
     sudo service apache2 restart
 
+## Making of the box
+
+The box was made approximately according to [making a vagrant box](https://github.com/WNRI/route.is/wiki/Making-a-vagrant-box), and source files are hosted on [WNRI/wt-vagrant](https://github.com/WNRI/wt-vagrant).
+
 ## State of the software in the box
 
 The box was made in the beginning of October 2012, and thus the Ubuntu server is still beta, and the OSM database is from that time. The OSM database is limited to Norway, and so you will need to zoom in on Norway to see any data.
