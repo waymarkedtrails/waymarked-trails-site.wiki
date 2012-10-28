@@ -158,7 +158,7 @@ From osmosis 0.41 you can speed up the .pbf import by using `--read-pbf-fast` wi
 
 Create the derived tables:
 
-    cd db/src
+    cd ~/waymarkedtrails-site/db/src
     PYTHONPATH=. python makedb.py -d planet -u osm admin create
     PYTHONPATH=. python makedb.py -d planet -u osm hiking create
     PYTHONPATH=. python makedb.py -d planet -u osm -j 4 hiking import
