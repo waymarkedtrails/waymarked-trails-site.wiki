@@ -297,7 +297,7 @@ Download with git:
 
 Install dependencies:
 
-    apt-get install libfreetype6-dev libxml2-dev libltdl-dev libpng-dev libtiff-dev libproj-dev libicu-dev libboost-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev libboost-thread-dev libboost-python-dev libboost-program-options-dev libsqlite3-dev`.
+    apt-get install libfreetype6-dev libxml2-dev libltdl-dev libpng-dev libtiff-dev libproj-dev libicu-dev libboost-dev libboost-system-dev libboost-filesystem-dev libboost-regex-dev libboost-thread-dev libboost-python-dev libboost-program-options-dev libsqlite3-dev
 
 Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md):
     ./configure && make && make install
