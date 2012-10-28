@@ -144,6 +144,8 @@ can drop the planet database (`dropdb planet` using the `postgres` user (FIXME: 
     psql -v ON_ERROR_STOP=1 -U osm -d planet -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
     psql -v ON_ERROR_STOP=1 -U osm -d planet -f schema_setup.sql
     osmosis --read-pbf file=[your_download.pbf] --write-xml file=- | python import_osm.py -d planet -u osm -t /tmp
+    # if you have OSM input instead of PBF the last line should read:
+    # osmosis --read-xml file=[your_download.osm] --write-xml file=- | python import_osm.py -d planet -u osm -t /tmp 
     psql -v ON_ERROR_STOP=1 -U osm -d planet -f index_setup.sql
     psql -U osm -d planet
         CREATE SCHEMA admin;
