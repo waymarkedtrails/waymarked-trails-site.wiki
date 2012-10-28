@@ -100,7 +100,7 @@ type-geometry-does-not-exist):
 ## Install Waymarked Trails
 
 Now we have prepared all the dependencies for WT and can download the code for Waymarked Trails itself.
-For testing and debugging you can clone the git repository into an arbitrary directory and test with the django development web server. For a production machine you'd probably want to use an Apache server. Here, we first test with the django server, and then set up Apache. In this guide we install to the home directory for testing, thus our WT install path will be `~/waymarkedtrails-site`.
+For testing and debugging you can clone the git repository into an arbitrary directory and test with the django development web server. For a production machine you'd probably want to use an Apache server. Here, we first test with the django server, and then set up Apache. In this guide we install to the home directory for testing, thus our WT install path will be `~/waymarked-trails-site`.
 
 Download Waymarked Trails:
 
@@ -158,7 +158,7 @@ From osmosis 0.41 you can speed up the .pbf import by using `--read-pbf-fast` wi
 
 Create the derived tables:
 
-    cd ~/waymarkedtrails-site/db/src
+    cd ~/waymarked-trails-site/db/src
     PYTHONPATH=. python makedb.py -d planet -u osm admin create
     PYTHONPATH=. python makedb.py -d planet -u osm hiking create
     PYTHONPATH=. python makedb.py -d planet -u osm -j 4 hiking import
@@ -191,7 +191,7 @@ Normally the correct update date is written by the script that updates the datab
 If everything is set up correctly you should now be able to test your setup
 with the Django built in web server on port 8000:
 
-    PYTHONPATH=~/waymarkedtrails-site/django/src:~/waymarkedtrails-site/django/contrib django-admin runserver --settings=routemap.hiking.settings 0.0.0.0:8000
+    PYTHONPATH=~/waymarked-trails-site/django/src:~/waymarked-trails-site/django/contrib django-admin runserver --settings=routemap.hiking.settings 0.0.0.0:8000
 
 The built in webserver will take into account changes you do to the code
 immediately, and you should be able to run it without being root. 
@@ -338,13 +338,13 @@ Make diff file from last state:
 Do the update:
 
     python osgende/tools/dumper/import_osm.py -d planet -u osm -m 10000000 -t /tmp diffile.osc
-    cd waymarkedtrails-site/db/src
+    cd waymarked-trails-site/db/src
     python makedb.py -j 4 -d planet -u osm hiking update
     python osgende/tools/mapnik/mapgen.py -j 4 -r -d planet -u osm -z 0-17 -q hiking.defstyle -c hiking.changed_objects /srv/www/wt-test/db/styles/hikingmap.xml /var/www/tiles/hiking/
 
 Add timestamp to last_update:
 
-    grep timestamp osmdiffs/state.txt | sed 's:timestamp=::;s:\\::g' > /srv/www/wt-test/waymarkedtrails-site/last_update
+    grep timestamp osmdiffs/state.txt | sed 's:timestamp=::;s:\\::g' > /srv/www/wt-test/waymarked-trails-site/last_update
     
 ## New features not in production
 ### Elevation profile
