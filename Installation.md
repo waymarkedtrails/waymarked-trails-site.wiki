@@ -156,7 +156,7 @@ Next set up a few additional indices and rights:
 
     cd ~/waymarked-trails-site/db
     psql -v ON_ERROR_STOP=1 -d planet -f sql/prepare_indices.sql
-    psql -U osm -d planet -c 'GRANT SELECT ON relations, ways, nodes, relation_members TO osm'
+    psql -U osm -d planet -c 'GRANT SELECT ON relations, ways, nodes, relation_members, spatial_ref_sys TO osm'
 
 Create the derived tables:
 
