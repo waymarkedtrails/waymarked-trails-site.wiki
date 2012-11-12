@@ -110,19 +110,22 @@ Download Waymarked Trails:
 
 We are calling the database "planet", but you can name your database as you want, for example based on coverage area.
 
-Create super users for PostgreSQL, including your user:
+You will need two different users for PostgreSQL. The first needs superuser rights and is responsible for creating and updating the database. Normally, this should be your user login. The second user is used by the the apache/django to access the database in read-only mode.
+
+Create both users for PostgreSQL:
 
     sudo su postgres
-    createuser -s osm
+    createuser osm
     createuser -s [you]
     exit
 
-Allow yourself access to the DB as osm by adding the following lines to
-`/etc/postgresql/9.1/main/pg_hba.conf` and commenting out the first default rule (`#local    all        all    peer`, FIXME: This is likely to be bad advice):
+You can set up a password for the osm user, to make it your DB more secure. Here we set it up in a way that all users can access the DB as this user, which is okay because it has very limited right anyway and our database is not accessible from outside:
 
     # osm access
     local   all             osm                                     trust
     host    all             osm             127.0.0.1/32            trust
+
+Make sure to add these lines _before_ `#local    all        all    peer`.
 
 Restart PostgreSQL to take into account access changes:
 
@@ -136,31 +139,31 @@ Import planet/excerpt using osgende:
 
 Because of ON_ERROR_STOP=1 these commands will abort as soon as there is an
 error (which there will hopefully not be). If you do something wrong here you
-can drop the planet database (`dropdb planet` using the `postgres` user (FIXME: Cumbersome way to handle authentication)) and start over again at `createdb`.
+can drop the planet database (`dropdb planet`) and start over again.
 
-    cd osgende/tools/dumper
-    createdb -U osm planet
-    psql -v ON_ERROR_STOP=1 -U osm -d planet -f /usr/share/postgresql/9.1/contrib/postgis-1.5/postgis.sql
-    psql -v ON_ERROR_STOP=1 -U osm -d planet -f /usr/share/postgresql/9.1/contrib/postgis-1.5/spatial_ref_sys.sql
-    psql -v ON_ERROR_STOP=1 -U osm -d planet -f schema_setup.sql
-    osmosis --read-pbf file=[your_download.pbf] --write-xml file=- | python import_osm.py -d planet -u osm -t /tmp
-    # if you have OSM input instead of PBF the last line should read:
-    # osmosis --read-xml file=[your_download.osm] --write-xml file=- | python import_osm.py -d planet -u osm -t /tmp 
-    psql -v ON_ERROR_STOP=1 -U osm -d planet -f index_setup.sql
-    psql -U osm -d planet
-        CREATE SCHEMA admin;
-        CREATE SCHEMA hiking;
-        CREATE EXTENSION pg_trgm;
-        CREATE INDEX idx_relation_member on relation_members(member_type,member_id);
-        \q
+If you have a PBF file import with:
+
+    cd ~/osgende/tools/dumper
+    osmosis --read-pbf file=[your_download.pbf] --write-xml file=- | python import_osm.py -d planet -ci -t /tmp
 
 From osmosis 0.41 you can speed up the .pbf import by using `--read-pbf-fast` with `workers=4` according to how many processor cores you have available on your hardware.
+
+If you have XML input then do:
+
+    python import_osm.py -d planet -ci -t /tmp [your_download.osm]
+
+Next set up a few additional indices and rights:
+
+    cd ~/waymarked-trails-site/db
+    psql -v ON_ERROR_STOP=1 -d planet -f sql/prepare_indices.sql
+    psql -U osm -d planet -c 'GRANT SELECT ON relations, ways, nodes, relation_members TO osm'
 
 Create the derived tables:
 
     cd ~/waymarked-trails-site/db/src
     PYTHONPATH=. python makedb.py -d planet -u osm admin create
     PYTHONPATH=. python makedb.py -d planet -u osm hiking create
+    PYTHONPATH=. python makedb.py -d planet -u osm admin import
     PYTHONPATH=. python makedb.py -d planet -u osm -j 4 hiking import
 
 The "-j" option on the last command specifies number of threads, which you should adjust to the number of processor cores available to you. You may list your number of cores so:
