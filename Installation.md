@@ -161,10 +161,10 @@ Next set up a few additional indices and rights:
 Create the derived tables:
 
     cd ~/waymarked-trails-site/db/src
-    PYTHONPATH=. python makedb.py -d planet -u osm admin create
-    PYTHONPATH=. python makedb.py -d planet -u osm hiking create
-    PYTHONPATH=. python makedb.py -d planet -u osm admin import
-    PYTHONPATH=. python makedb.py -d planet -u osm -j 4 hiking import
+    PYTHONPATH=. python makedb.py -d planet -U osm admin create
+    PYTHONPATH=. python makedb.py -d planet hiking create
+    PYTHONPATH=. python makedb.py -d planet -U osm admin import
+    PYTHONPATH=. python makedb.py -d planet -j 4 hiking import
 
 The "-j" option on the last command specifies number of threads, which you should adjust to the number of processor cores available to you. You may list your number of cores so:
 
