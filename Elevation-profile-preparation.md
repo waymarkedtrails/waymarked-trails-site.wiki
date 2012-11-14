@@ -1,3 +1,5 @@
+The elevation profile is turned off by default. If you want to add it you need to set SHOW_ELEV_PROFILE=True
+
 ## Software requirements
 For running the elevation profile you will need the following Python packages:
 
@@ -36,4 +38,9 @@ Finally you need to add the result files to a virtual file:
 The vrt files together with all the tif files should reside in the same directory and the vrt file needs to be referenced from the ELEVATION_PROFILE_DEM setting. 
 
 ## Settings 
-Make sure that createElevationProfile(osmid) is called in showRouteInfo() in the file Routes.js.
+To turn on the elevation profile set SHOW_ELEV_PROFILE to True. Make sure that createElevationProfile(osmid) is called in showRouteInfo() in the file Routes.js.
+
+## Caching
+All elevation profiles are cached to file by default. You can set the caching directory by changing CACHES in the settings file. When updating the database all changed relations triggers a delete of the cache for this relation. However, you might need to set the correct permissions on the cache directory so the user you use to update the database can delete from the cache directory. 
+
+Caching can also be set to something [other](https://docs.djangoproject.com/en/dev/topics/cache/#setting-up-the-cache) than file based caching. 
