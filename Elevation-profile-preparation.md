@@ -5,7 +5,6 @@ For running the elevation profile you will need the following Python packages:
 * matplotlib
 * geojson
 * numpy
-* pyproj
 * scipy
 * gdal
 
