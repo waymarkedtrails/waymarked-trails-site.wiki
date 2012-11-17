@@ -143,14 +143,13 @@ can drop the planet database (`dropdb planet`) and start over again.
 
 If you have a PBF file import with:
 
-    cd ~/osgende/tools/dumper
-    osmosis --read-pbf file=[your_download.pbf] --write-xml file=- | python import_osm.py -d planet -ci -t /tmp
+    osmosis --read-pbf file=[your_download.pbf] --write-xml file=- | osgende-import -d planet -ci -t /tmp
 
 From osmosis 0.41 you can speed up the .pbf import by using `--read-pbf-fast` with `workers=4` according to how many processor cores you have available on your hardware.
 
 If you have XML input then do:
 
-    python import_osm.py -d planet -ci -t /tmp [your_download.osm]
+    osgende-import -d planet -ci -t /tmp [your_download.osm]
 
 Next set up a few additional indices and rights:
 
@@ -311,13 +310,12 @@ Prepare the tile directory:
 
     mkdir -m 2775 -p /srv/www/tiles/hiking
     chown -R vagrant.vagrant /srv/www/tiles
-    cd osgende/tools/mapnik/
 
 If you have you have used a name other than "planet" on your database, you need to specify it in `db/styles/inc/datasource.inc`.
 
 Render:
 
-    python mapgen.py -j 4 -r -d planet -u osm -z 0-17 -c hiking.defstyle /srv/www/wt-test/db/styles/hikingmap.xml /srv/www/tiles/hiking/
+    osgende-mapgen -j 4 -r -d planet -u osm -z 0-17 -c hiking.defstyle /srv/www/wt-test/db/styles/hikingmap.xml /srv/www/tiles/hiking/
 
 ### Updates
 
@@ -340,10 +338,10 @@ Make diff file from last state:
 
 Do the update:
 
-    python osgende/tools/dumper/import_osm.py -d planet -u osm -m 10000000 -t /tmp diffile.osc
+    osgende-import -d planet -u osm -m 10000000 -t /tmp diffile.osc
     cd waymarked-trails-site/db/src
     python makedb.py -j 4 -d planet -u osm hiking update
-    python osgende/tools/mapnik/mapgen.py -j 4 -r -d planet -u osm -z 0-17 -q hiking.defstyle -c hiking.changed_objects /srv/www/wt-test/db/styles/hikingmap.xml /var/www/tiles/hiking/
+    osgende-mapgen -j 4 -r -d planet -u osm -z 0-17 -q hiking.defstyle -c hiking.changed_objects /srv/www/wt-test/db/styles/hikingmap.xml /var/www/tiles/hiking/
 
 Add timestamp to last_update:
 
