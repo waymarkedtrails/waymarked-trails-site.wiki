@@ -171,10 +171,10 @@ The "-j" option on the last command specifies number of threads, which you shoul
 
 ### Edit settings
 
-You should look through and edit `django/src/routemap/common/settings.py` and
-the settings files for those route categories that you are going to use.
+You should look through and edit `config/siteconfig.py` and
+the settings files for those route categories that you are going to use in `django/src/routemap/sites/settings`.
 You can define your own local common (FIXME: what about route category specific settings?) settings in 
-`django/src/routemap/common/settings_local.py` to prevent conflict when upgrading WT.
+`config/siteconfig_local.py` to prevent conflicts when upgrading WT.
 Although the [secret key](https://docs.djangoproject.com/en/1.4/ref/settings
 /#secret-key) is only needed when the admin interface is enabled, django
 will complain, and you might need it in the future. You may generate a random
@@ -193,7 +193,8 @@ Normally the correct update date is written by the script that updates the datab
 If everything is set up correctly you should now be able to test your setup
 with the Django built in web server on port 8000:
 
-    PYTHONPATH=~/waymarked-trails-site/django/src:~/waymarked-trails-site/django/contrib django-admin runserver --settings=routemap.hiking.settings 0.0.0.0:8000
+    cd django/src/routemap
+    python manage.py runserver hiking
 
 The built in webserver will take into account changes you do to the code
 immediately, and you should be able to run it without being root. 
