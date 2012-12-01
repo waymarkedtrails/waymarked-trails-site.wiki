@@ -260,9 +260,11 @@ for-a-linode-512).
 
 You need to configure Apache for your site, the more common way is to set up a
 Virtual Environment. Base your configuration on the [Django, Apache, mod_wsgi
-guide](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze) and be sure to use the following line where you call upon the apache settings distributed with WT:
+guide](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze) and be sure to use the following lines where you call upon the apache settings distributed with WT:
 
-    WSGIScriptAlias / /srv/www/wt-test/django/apache/django_hiking.wsgi
+    WSGIDaemonProcess hiking
+    WSGIProcessGroup hiking
+    WSGIScriptAlias / /var/www/waymarkedtrails-site/django/src/routemap/sites/wsgi.py
 
 To serve your own tiles you also need to add rewrite rules (the directories of higher zoomlevels are split to avoid having too many files per subdirectory) and alias for the tiles (since they are outside django directories) to the virtual environment.
 
