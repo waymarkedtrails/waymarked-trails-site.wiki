@@ -288,6 +288,34 @@ Your regular Apache setup should also be working by now:
 
     service apache2 restart
 
+### Serving static media
+
+Django can serve the static files in `/static` but that is not recommended because it is significantly slower than having the webserver do it. The most simple way for serving static media is to set up a special subdomain for it. Assuming, you have a domain static.domain.com, set up a virtual environment in apache as follows:
+
+    <VirtualHost *:80>
+        ServerAdmin you@domain.com
+        ServerAlias static.domain.com
+
+        DocumentRoot /var/www/sites/waymarkedtrails-site/static
+        <Directory /var/www/sites/waymarkedtrails-site/static>
+    Options +SymLinksIfOwnerMatch -MultiViews
+    AllowOverride None
+    ExpiresActive On
+    ExpiresDefault "access plus 1 year"
+    Order allow,deny
+    allow from all
+  </Directory>
+
+  Alias /index.html /var/www/sites/osm.lonvia.de/site/index.html
+  Alias /admin/ /usr/share/pyshared/django/contrib/admin/media/
+
+  ErrorLog /var/log/apache2/lonvia.de/error.log
+  LogLevel warn
+  CustomLog /var/log/apache2/lonvia.de/access.log combined
+
+</VirtualHost>
+
+
 ### Render your own tiles
 
 With the setup until now, you have used tiles from the Waymarked Trails project.
