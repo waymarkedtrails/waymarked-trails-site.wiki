@@ -298,23 +298,25 @@ Django can serve the static files in `/static` but that is not recommended becau
 
         DocumentRoot /var/www/sites/waymarkedtrails-site/static
         <Directory /var/www/sites/waymarkedtrails-site/static>
-    Options +SymLinksIfOwnerMatch -MultiViews
-    AllowOverride None
-    ExpiresActive On
-    ExpiresDefault "access plus 1 year"
-    Order allow,deny
-    allow from all
-  </Directory>
+            Options +SymLinksIfOwnerMatch -MultiViews
+            AllowOverride None
+            ExpiresActive On
+            ExpiresDefault "access plus 1 year"
+            Order allow,deny
+            allow from all
+       </Directory>
 
-  Alias /index.html /var/www/sites/osm.lonvia.de/site/index.html
-  Alias /admin/ /usr/share/pyshared/django/contrib/admin/media/
+       Alias /admin/ /usr/share/pyshared/django/contrib/admin/media/
+    </VirtualHost>
 
-  ErrorLog /var/log/apache2/lonvia.de/error.log
-  LogLevel warn
-  CustomLog /var/log/apache2/lonvia.de/access.log combined
+The Expire directives make sure that the browser caches the media as long as possible. You need to enable apache's expires module for that to work:
 
-</VirtualHost>
+    sudo a2enmod expires
+    sudo service apache2 restart
 
+Finally, you need to point your installation to the right URL. Add the following directive to your local siteconfig:
+
+    MEDIA_URL = 'http://static.domain.com'
 
 ### Render your own tiles
 
