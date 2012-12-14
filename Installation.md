@@ -65,7 +65,7 @@ gettext is used by django for translation, and should have been a dependency of 
 
 Install add-ons:
 
-    pip install django-localeurl markdown
+    pip install django-localeurl markdown django-mobile
 
 ### osgende
 
