@@ -26,16 +26,13 @@ Waymarked Trails is made to work with very high amounts of data, depending on ho
 
 Osmosis is used to convert the OpenStreetMap database dump and to facilitate subsequent updating.
 
-WT [can be download as a tarball from Github](https://github.com/lonvia
-/waymarked-trails-site/downloads). However, to keep the software up to date,
-and/or contribute to it, git is recommended.
-
-The [Github guide](http://help.github.com/linux-set-up-git/#_set_up_ssh_keys)
-is good for setting up git. Do the “Set up SSH keys” and “Set up your info”
-parts. You only need to install ‘git’, no other packages are needed. You might
+Waymarkedtrails needs to be downloaded with git.
+You only need to install ‘git’, no other packages are needed. You might
 also want to go on and make a fork of [Waymarked
 Trails](https://github.com/lonvia/waymarked-trails-site) where you work on
-your changes, the github guide will guide you through it.
+your changes. In that case, the [Github guide](http://help.github.com/linux-set-up-git/#_set_up_ssh_keys)
+is good for setting up git. Do the “Set up SSH keys” and “Set up your info”
+parts and the part how to make a fork.
 
 ### Python and Django
 
