@@ -157,8 +157,8 @@ Next set up a few additional indices and rights:
 Create the derived tables:
 
     cd ~/waymarked-trails-site/db/src
-    PYTHONPATH=. python makedb.py -d planet admin create
-    PYTHONPATH=. python makedb.py -d planet hiking create
+    PYTHONPATH=. python makedb.py -d planet -U osm admin create
+    PYTHONPATH=. python makedb.py -d planet -U osm hiking create
     PYTHONPATH=. python makedb.py -d planet admin import
     PYTHONPATH=. python makedb.py -d planet -j 4 hiking import
 
