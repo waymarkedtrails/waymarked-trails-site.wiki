@@ -368,10 +368,11 @@ Make diff file from last state:
 
 Do the update:
 
-    osgende-import -d planet -u osm -m 10000000 -t /tmp diffile.osc
+    echo "truncate node_changeset; truncate way_changeset; truncate relation_changeset;" | psql -d planet
+    osgende-import -d planet -m 10000000 -t /tmp diffile.osc
     cd waymarked-trails-site/db/src
-    python makedb.py -j 4 -d planet -u osm hiking update
-    osgende-mapgen -j 4 -r -d planet -u osm -z 0-17 -q hiking.defstyle -c hiking.changed_objects /srv/www/wt-test/db/styles/hikingmap.xml /var/www/tiles/hiking/
+    python makedb.py -j 4 -d planet hiking update
+    osgende-mapgen -j 4 -r -d planet -z 0-17 -q hiking.defstyle -c hiking.changed_objects /srv/www/wt-test/db/styles/hikingmap.xml /var/www/tiles/hiking/
 
 Add timestamp to last_update:
 
