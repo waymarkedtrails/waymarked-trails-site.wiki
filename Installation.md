@@ -26,13 +26,13 @@ Waymarked Trails is made to work with very high amounts of data, depending on ho
 
 Osmosis is used to convert the OpenStreetMap database dump and to facilitate subsequent updating.
 
-Waymarkedtrails needs to be downloaded with git.
+Waymarked Trails needs to be downloaded with git.
 You only need to install ‘git’, no other packages are needed. You might
 also want to go on and make a fork of [Waymarked
 Trails](https://github.com/lonvia/waymarked-trails-site) where you work on
 your changes. In that case, the [Github guide](http://help.github.com/linux-set-up-git/#_set_up_ssh_keys)
 is good for setting up git. Do the “Set up SSH keys” and “Set up your info”
-parts and the part how to make a fork.
+parts and the part on how to make a fork.
 
 ### Python and Django
 
@@ -116,29 +116,25 @@ Create both users for PostgreSQL:
     createuser -s [you]
     exit
 
-You can set up a password for the osm user, to make it your DB more secure. Here we set it up in a way that all users can access the DB as this user, which is okay because it has very limited right anyway and our database is not accessible from outside:
+You can set up a password for the osm user, to make your DB more secure. Here we set it up in a way that all users can access the DB as this user, which is okay because it has very limited rights anyway and our database is not accessible from the outside. Edit `/etc/postgresql/9.1/main/pg_hba.conf`:
 
     # osm access
     local   all             osm                                     trust
     host    all             osm             127.0.0.1/32            trust
 
-Make sure to add these lines _before_ `#local    all        all    peer`.
+Make sure to add these lines _before_ `local    all        all    peer`.
 
 Restart PostgreSQL to take into account access changes:
 
     service postgresql restart
 
-Get the planet.osm or an extract for your area from [one of the mirrors](http://wiki.openstreetmap.org/wiki/Planet.osm) (you can get the .pbf version, but will then have to convert it to XML using osmosis. Output can be piped directly).:
+Get the planet.osm or an extract for your area from [one of the mirrors](http://wiki.openstreetmap.org/wiki/Planet.osm) (you can get the .pbf version, but will then have to convert it to XML using osmosis. Output can be piped directly):
 
     wget [URL]
 
 Import planet/excerpt using osgende:
 
-Because of ON_ERROR_STOP=1 these commands will abort as soon as there is an
-error (which there will hopefully not be). If you do something wrong here you
-can drop the planet database (`dropdb planet`) and start over again.
-
-If you have a PBF file import with:
+If you have a PBF file, import with:
 
     osmosis --read-pbf file=[your_download.pbf] --write-xml file=- | osgende-import -d planet -ci -t /tmp
 
