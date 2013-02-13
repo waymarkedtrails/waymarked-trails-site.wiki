@@ -140,7 +140,7 @@ If you have a PBF file, import with:
 
 From osmosis 0.41 you can speed up the .pbf import by using `--read-pbf-fast` with `workers=4` according to how many processor cores you have available on your hardware.
 
-If you have XML input then do:
+If you have XML (.osm) input then do:
 
     osgende-import -d planet -ci -t /tmp [your_download.osm]
 
@@ -212,7 +212,7 @@ Own the new directory:
 
     chown -R [youruser].[yourgroup] /srv/www/wt-test
 
-Add the a post-receive hook so that the website is updated after we push (FIXME: This is too long now, should go in file):
+Add a post-receive hook so that the website is updated after we push (FIXME: This is too long now, should go in file):
 
     cat > waymarked-trails-site.git/hooks/post-receive
     #!/bin/sh
@@ -244,10 +244,6 @@ apache-and-mod-wsgi) support is used in this guide.
 Install Apache and support packages:
 
     apt-get install apache2 libapache2-mod-python libapache2-mod-wsgi
-
-Linode users can tune Apache according to [“Hosting a Website” linode
-guide](http://library.linode.com/hosting-website#sph_optimizing-apache-
-for-a-linode-512).
 
 #### Set up apache
 
