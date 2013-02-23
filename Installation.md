@@ -370,8 +370,7 @@ Add timestamp to last_update:
 
     grep timestamp osmdiffs/state.txt | sed 's:timestamp=::;s:\\::g' > /srv/www/wt-test/waymarked-trails-site/last_update
     
-## New features not in production
-### Elevation profile
+## Elevation profile
 
 To make elevation profiles, you need a digital elevation model (DEM), see [[elevation profile preparation]] for more information.
 
@@ -380,6 +379,4 @@ Requirements:
     apt-get install python-gdal python-scipy python-matplotlib python-pyproj
     pip install geojson
 
-(FIXME: is there a debian package for geojson?)
-
-(FIXME) Matplotlib also needs to write its settings somewhere, and since it will be run by the apache user (when using apache) you'll either need to set MPLCONFIGDIR to a writable directory or simply create /var/www/.matplotlib and make it writable for www-data.
+(FIXME: are all these still needed?)
