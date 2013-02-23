@@ -23,7 +23,7 @@ Make sure you don't merge the images to files larger then 200-500 Mb.
 
 Finally you need to add the result files to a virtual file:
 
-    gdalbuildvrt new_virtual_file.vrt *.tif
+    gdalbuildvrt DEM.vrt *.tif
 
 The vrt files together with all the tif files should reside in the same directory and the vrt file needs to be referenced from the ELEVATION_PROFILE_DEM setting. 
 
