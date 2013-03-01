@@ -62,7 +62,7 @@ gettext is used by django for translation, and should have been a dependency of 
 
 Install add-ons:
 
-    pip install markdown django-mobile
+    pip install markdown django-mobile django-assets yuicompressor
 
 ### osgende
 
