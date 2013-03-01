@@ -376,7 +376,5 @@ To make elevation profiles, you need a digital elevation model (DEM), see [[elev
 
 Requirements:
 
-    apt-get install python-gdal python-scipy python-matplotlib python-pyproj
+    apt-get install python-gdal python-scipy python-pyproj
     pip install geojson
-
-(FIXME: are all these still needed?)
