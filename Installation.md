@@ -22,6 +22,8 @@ Waymarked Trails is made to work with very high amounts of data, depending on ho
 
 ## Install required software
 
+(FIXME: Install with pip install -r requirements.txt from requirements page, pehaps shorten install section in general?)
+
     apt-get install osmosis git
 
 Osmosis is used to convert the OpenStreetMap database dump and to facilitate subsequent updating.
