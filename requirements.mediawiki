@@ -1,0 +1,5 @@
+# This file is to be used for installing requirements with
+# pip install -r requirements.mediawiki
+# list requirements below, one per line, in alphabetical order
+# See https://github.com/pculture/unisubs/blob/dev/deploy/requirements.txt
+# for example
