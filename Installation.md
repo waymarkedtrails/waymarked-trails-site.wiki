@@ -53,8 +53,7 @@ Install required python tools:
 #### Django
 
 Django is the web framework used for serving the web pages. We also need Markdown for an easy-to-write, easy-to-read lightweight markup language used in Django to format text and make links, and
-[django-localeurl](http://pypi.python.org/pypi/django-localeurl) which enables
-simple URLs per locale, such as hiking.lonvia.de/ru.
+[django-assets](https://github.com/miracle2k/django-assets)/[webassets](https://github.com/miracle2k/webassets) as well as [yuicompressor](http://yui.github.com/yuicompressor/) which allows to compress JavaScript and CSS into a more compact format.
 
 Install Django:
 
