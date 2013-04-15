@@ -327,6 +327,8 @@ Install dependencies:
 Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md):
     ./configure && make && make install
 
+Note that if you are to render tiles with Chinese or Korean characters you also need to install ````fonts-arphic-bkai00mp fonts-arphic-bsmi00lp fonts-arphic-gbsn00lp fonts-arphic-gkai00mp fonts-baekmuk````
+
 #### Render the tiles
 
 Prepare the tile directory:
