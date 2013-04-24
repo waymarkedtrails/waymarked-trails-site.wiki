@@ -195,7 +195,7 @@ immediately, and you should be able to run it without being root.
 
 ## Set up for production
 
-A production environment requires some more software and setup such as a proper web server, a mechanism to push changes, and a mechanism for updating.
+A production environment requires some more software and setup such as a proper web server, a mechanism to push changes, and a mechanism for updating the route database.
 
 ### Prepare website directory
 
