@@ -8,8 +8,6 @@ information before starting installation with `apt-get update`.
 
 This guide is made for setting up one theme (hiking), you'll have to repeat some steps to set up for several themes.
 
-[[_TOC_]]
-
 ## Hardware requirements
 
 Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM. However, if you have time to wait for a database import, and do not need to create your own tiles a small server slice or older computer will do.
@@ -66,6 +64,14 @@ gettext is used by django for translation, and should have been a dependency of 
 Install add-ons:
 
     pip install markdown django-mobile django-assets yuicompressor
+
+Django-assets will require its own cache directory. You can easily make that yourself and give apache ownership with
+
+    cd static
+    mkdir .webassets-cache
+    chown www-data:www-data .webassets-cache
+
+Or you can set other [cache options for django-assets](http://elsdoerfer.name/docs/django-assets/settings.html#django_assets.settings.ASSETS_CACHE).
 
 ### osgende
 
