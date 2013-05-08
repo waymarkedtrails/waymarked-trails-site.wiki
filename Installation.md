@@ -3,7 +3,7 @@ server applications (Linux, Apache, PostgreSQL, Python, Django). This guide shou
 
 Most commands provided in the following will have to be done as a *super user*.
 You become super user by prefixing your commands with `sudo `, or by changing to
-the superuser with `sudo su`. You should also update your repository
+the superuser with `sudo su`. You should also update your system package repository
 information before starting installation with `apt-get update`.
 
 This guide is made for setting up one theme (hiking), you'll have to repeat some steps to set up for several themes.
@@ -22,7 +22,7 @@ Waymarked Trails is made to work with very high amounts of data, depending on ho
 
 ## Install required software
 
-(FIXME: Install with pip install -r requirements.txt from requirements page, pehaps shorten install section in general?)
+(FIXME: Install with pip install -r requirements.txt from requirements page, perhaps shorten install section in general?)
 
     apt-get install osmosis git
 
@@ -110,7 +110,7 @@ For testing and debugging you can clone the git repository into an arbitrary dir
 
 Download Waymarked Trails:
 
-    git clone https://github.com/lonvia/waymarked-trails-site.git    
+    git clone https://github.com/lonvia/waymarked-trails-site.git
 
 ### Set up the database
 
