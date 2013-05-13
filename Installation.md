@@ -22,7 +22,7 @@ Waymarked Trails is made to work with very high amounts of data, depending on ho
 
 ## Install required software
 
-(FIXME: Install with pip install -r requirements.txt from requirements page, perhaps shorten install section in general?)
+(FIXME: Install with pip install -r requirements.txt from requirements page, perhaps shorten install section in general by also doing one apt-get install?)
 
     apt-get install osmosis git
 
@@ -65,9 +65,9 @@ Install add-ons:
 
     pip install markdown django-mobile django-assets yuicompressor
 
-Django-assets will require its own cache directory. You can easily make that yourself and give apache ownership with
+Django-assets will require its own cache directory. You can easily make it yourself and give apache ownership with:
 
-    cd static
+    cd ~/waymarkedtrails-site/static
     mkdir .webassets-cache
     chown www-data:www-data .webassets-cache
 
@@ -116,7 +116,7 @@ Download Waymarked Trails:
 
 We are calling the database "planet", but you can name your database as you want, for example based on coverage area.
 
-You will need two different users for PostgreSQL. The first needs superuser rights and is responsible for creating and updating the database. Normally, this should be your user login. The second user is used by the the apache/django to access the database in read-only mode.
+You will need two different users for PostgreSQL. The first needs superuser rights and is responsible for creating and updating the database. Normally, this should be your user login. The second user is used by apache/django to access the database in read-only mode.
 
 Create both users for PostgreSQL:
 
@@ -124,6 +124,8 @@ Create both users for PostgreSQL:
     createuser osm
     createuser -s [you]
     exit
+
+(FIXME: Should probably use `createuser -S` for osm, or even be more specific to avoid interactive role questions.)
 
 You can set up a password for the osm user, to make your DB more secure. Here we set it up in a way that all users can access the DB as this user, which is okay because it has very limited rights anyway and our database is not accessible from the outside. Edit `/etc/postgresql/9.1/main/pg_hba.conf`:
 
