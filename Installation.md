@@ -169,9 +169,7 @@ Create the derived tables:
     PYTHONPATH=. python makedb.py -d planet admin import
     PYTHONPATH=. python makedb.py -d planet -j 4 hiking import
 
-The "-j" option on the last command specifies number of threads, which you should adjust to the number of processor cores available to you. You may list your number of cores so:
-
-    grep processor /proc/cpuinfo | wc -l
+The "-j" option on the last command specifies number of threads, which you should adjust to the number of processor cores available to you. You may list your number of cores with `grep processor /proc/cpuinfo | wc -l`
 
 ### Edit settings
 
@@ -188,7 +186,7 @@ will complain, and you might need it in the future. You may generate a random
 
 ### Make update stamp
 
-Normally the correct update date is written by the script that updates the database, which isn't part of the software package, so to begin we manually make a date stamp (use your date):
+Normally the correct update date is written by the script that updates the database, which isn't part of the software package, so to begin we manually make a date stamp (use the date of the database dump you downloaded):
 
     echo 2011-11-11T11:11:11Z > last_update
 
@@ -361,11 +359,11 @@ Set up osmosis for diffs:
     mkdir osmdiffs
     osmosis --rrii workingDirectory=osmdiffs
 
-Change to desired interval (minutely, hourly or daily):
+Change the base url to desired interval (minutely, hourly or daily) and/or region:
 
     nano osmdiffs/configuration.txt
 
-Make state file (state.txt) for your initial database at [toolserver.org](http://toolserver.org/~mazder/replicate-sequences/).
+Make state file (state.txt) for your initial database at [toolserver.org](http://toolserver.org/~mazder/replicate-sequences/) and add it to the osmdiffs directory.
 
 Make diff file from last state:
 
