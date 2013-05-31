@@ -3,7 +3,7 @@ server applications (Linux, Apache, PostgreSQL, Python, Django). This guide shou
 
 Most commands provided in the following will have to be done as a *super user*.
 You become super user by prefixing your commands with `sudo `, or by changing to
-the superuser with `sudo su`. You should also update your system package repository
+the superuser with `sudo su` (FIXME: Include sudo in the commands instead). You should also update your system package repository
 information before starting installation with `apt-get update`.
 
 This guide is made for setting up one theme (hiking), you'll have to repeat some steps to set up for several themes.
@@ -221,7 +221,7 @@ Own the new directory:
 
     chown -R [youruser].[yourgroup] /srv/www/wt-test
 
-Add a post-receive hook so that the website is updated after we push (FIXME: This is too long now, should go in file):
+Add a post-receive hook so that the website is updated after we push:
 
     cat > waymarked-trails-site.git/hooks/post-receive
     #!/bin/sh
@@ -286,9 +286,11 @@ Your regular Apache setup should also be working by now:
 
     service apache2 restart
 
-### Serving static media
+### Turn off debugging and serving static media
 
-Django can serve the static files in `/static` but that is not recommended because it is significantly slower than having the webserver do it. The most simple way for serving static media is to set up a special subdomain for it. Assuming, you have a domain static.domain.com, set up a virtual environment in apache as follows:
+For production, you'd want to turn off debugging both to speed things up and not expose your users to too many technical details. Before you turn it off though, you have to set up serving of your static files, which will not be handled by django after debugging is turned off.
+
+The simplest way to serve static media is to set it up on a dedicated (sub)domain. Assuming you have a domain static.domain.com, set up a virtual environment in apache as follows:
 
     <VirtualHost *:80>
         ServerAdmin you@domain.com
@@ -309,12 +311,19 @@ Django can serve the static files in `/static` but that is not recommended becau
 
 The Expire directives make sure that the browser caches the media as long as possible. You need to enable apache's expires module for that to work:
 
-    sudo a2enmod expires
-    sudo service apache2 restart
+    a2enmod expires
 
-Finally, you need to point your installation to the right URL. Add the following directive to your local siteconfig:
+Finally, you need to point your installation to the right URL. Add the following directive to ``config/siteconfig_local.py``:
 
     MEDIA_URL = 'http://static.domain.com'
+
+Now you can also turn off debugging, by adding the following directive:
+
+    DEBUG = False
+
+And finally you activate it all with:
+
+    service apache2 restart
 
 ### Render your own tiles
 
