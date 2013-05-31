@@ -1,10 +1,8 @@
 Waymarked Trails (WT) is a web application built on mostly standard UNIX
 server applications (Linux, Apache, PostgreSQL, Python, Django). This guide should be pretty thorough, and is based on an installation on [Debian](http://www.debian.org/) Wheezy.
 
-Most commands provided in the following will have to be done as a *super user*.
-You become super user by prefixing your commands with `sudo `, or by changing to
-the superuser with `sudo su` (FIXME: Include sudo in the commands instead). You should also update your system package repository
-information before starting installation with `apt-get update`.
+You should update your system package repository
+information before starting installation with `sudo apt-get update`.
 
 This guide is made for setting up one theme (hiking), you'll have to repeat some steps to set up for several themes.
 
@@ -315,7 +313,7 @@ The Expire directives make sure that the browser caches the media as long as pos
 
     a2enmod expires
 
-Finally, you need to point your installation to the right URL. Add the following directive to ``config/siteconfig_local.py``:
+Finally, you need to point your installation to the right URL. Add the following directive to `config/siteconfig_local.py`:
 
     MEDIA_URL = 'http://static.domain.com'
 
@@ -346,7 +344,7 @@ Install dependencies:
 Configure, make and install [as described in the Mapnik docs](https://github.com/mapnik/mapnik/blob/master/INSTALL.md):
     ./configure && make && make install
 
-Note that if you are to render tiles with Chinese or Korean characters you also need to install ````fonts-arphic-bkai00mp fonts-arphic-bsmi00lp fonts-arphic-gbsn00lp fonts-arphic-gkai00mp fonts-baekmuk````
+Note that if you are to render tiles with Chinese or Korean characters you also need to install `fonts-arphic-bkai00mp fonts-arphic-bsmi00lp fonts-arphic-gbsn00lp fonts-arphic-gkai00mp fonts-baekmuk`
 
 #### Render the tiles
 
