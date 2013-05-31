@@ -180,7 +180,7 @@ You can define your own local common (FIXME: what about route category specific 
 Although the [secret key](https://docs.djangoproject.com/en/1.4/ref/settings
 /#secret-key) is only needed when the admin interface is enabled, django
 will complain, and you might need it in the future. You may generate a random
-40 character string like so:
+40 character string like so (FIXME: This command can give troublesome keys that need to be escaped or changed):
 
     < /dev/urandom tr -dc [:graph:] | head -c40
 
