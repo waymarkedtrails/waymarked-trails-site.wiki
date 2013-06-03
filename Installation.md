@@ -293,7 +293,7 @@ Your regular Apache setup should also be working by now:
 
     service apache2 restart
 
-### Turn off debugging and serving static media
+### Turn off debugging and serve static media
 
 For production, you'd want to turn off debugging both to speed things up and not expose your users to too many technical details. Before you turn it off though, you have to set up serving of your static files, which will not be handled by django after debugging is turned off.
 
@@ -301,7 +301,7 @@ The simplest way to serve static media is to set it up on a dedicated (sub)domai
 
     <VirtualHost *:80>
         ServerAdmin [your@e-mail.com]
-        ServerAlias [static.yourdomain.com]
+        ServerName [static.yourdomain.com]
 
         DocumentRoot /srv/www/wt-test/static
         <Directory /srv/www/wt-test/static>
