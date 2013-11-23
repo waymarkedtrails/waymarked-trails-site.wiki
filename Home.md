@@ -24,7 +24,7 @@ In order to install the route maps locally you need:
   - python-gtk (for pango)
 
 * to run the website
- - Django (>=1.3) 
+ - Django (1.3-1.5) 
  - django-localeurl 
  - python-markdown 
 
