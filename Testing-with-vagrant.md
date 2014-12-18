@@ -1,6 +1,8 @@
 Vagrant is a tool to manage virtual machines for testing and development. It makes it easy to make, share and use virtual machines for testing.
 
-We have made a vagrant box for testing and development of Waymarked Trails (and route.is) based on a Ubuntu Quantal (Ubuntu 12.10) box. It comes complete with all necessary software installed and setup, and to have your own Waymarked Trails server up and running all you need to do is:
+vagrant instances are called boxes, and the box used in this howto was made in the beginning of October 2012, and is as such out of date. The Ubuntu server is beta, and the OSM database is from old and limited to Norway, and so you will need to zoom in on Norway to see any data. It also has a fair amount of cruft and redundant software because it was made by first updating a precise32 box to quantal, and then installing Waymarked Trails wasn't as straight-forward as it should have been. A leaner box based on Debian Wheezy would be much appreciated.
+
+If you still want to have a go using it, it comes complete with all necessary software (at the time) installed and setup, and to have your own Waymarked Trails server up and running all you need to do is:
 
 ## Setup
 
@@ -25,7 +27,7 @@ To tweak it you simply log in to the server with:
 
     vagrant ssh
 
-From there you can also start the Django development web server (see [Installation](https://github.com/lonvia/waymarked-trails-site/wiki/Installation)) which will have serve the site with address <http://localhost:8080>
+From there you can also start the Django development web server (see [Installation](https://github.com/lonvia/waymarked-trails-site/wiki/Installation)) which will serve the site with address <http://localhost:8080>
 
 ### Updates
 
@@ -61,9 +63,3 @@ To commit and push every time you want to see your changes can be quite time con
 ## Making of the box
 
 The box was made approximately according to [making a vagrant box](https://github.com/WNRI/route.is/wiki/Making-a-vagrant-box), and source files are hosted on [WNRI/wt-vagrant](https://github.com/WNRI/wt-vagrant).
-
-## State of the software in the box
-
-The box was made in the beginning of October 2012, and thus the Ubuntu server is still beta, and the OSM database is from that time. The OSM database is limited to Norway, and so you will need to zoom in on Norway to see any data.
-
-Be aware that this box probably has a fair amount of cruft and redundant software because it was made by first updating a precise32 box to quantal, and then installing Waymarked Trails wasn't as straight-forward as it should have been. A leaner box based on Debian Wheezy would be much appreciated.
