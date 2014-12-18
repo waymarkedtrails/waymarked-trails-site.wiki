@@ -3,8 +3,8 @@
 # list requirements below, one per line, in alphabetical order
 # See https://github.com/pculture/unisubs/blob/dev/deploy/requirements.txt
 # for an example.
-# (FIXME: Can we use a format that is both nicely formatted in the wiki
-# and properly interpreted by pip?)
+# (FIXME: Is it possible to format in a way that both looks good in the wiki
+# and is properly interpreted by pip?)
 
 markdown
 django-mobile
