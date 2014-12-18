@@ -1,7 +1,7 @@
 Home
 ====
 
-The Waymarked Trails project contains the source code for a collection of online maps showing waymarked trails of different kinds. Currently, there are four maps: [hiking](http://hiking.waymarkedtrails.org), [cycling](http://cycling.waymarkedtrails.org), [mountain biking](http://mtb.waymarkedtrails.org), [inline skating](http://skating.waymarkedtrails.org).
+The Waymarked Trails project contains the source code for a collection of online maps showing waymarked trails of different kinds. Currently, there are six maps: [hiking](http://hiking.waymarkedtrails.org), [cycling](http://cycling.waymarkedtrails.org), [mountain biking](http://mtb.waymarkedtrails.org), [inline skating](http://skating.waymarkedtrails.org), [riding](http://skating.waymarkedtrails.org), and [winter sport slopes](http://slopemap.waymarkedtrails.org).
 
 All these maps share a common code base which is available via git.
 
