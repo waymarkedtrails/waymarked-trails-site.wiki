@@ -15,17 +15,18 @@ Requirements
 ------------
 
 In order to install the route maps locally you need:
-* Python >= 2.6
+* Python >= 3.0
 * [osgende framework](http://github.com/lonvia/osgende)
-* python-psycopg2 >= 2.4
+* python-psycopg2 >= 2.5
 * to build the database:
-  - [lonvia's Mapnik](http://github.com/lonvia/mapnik)
+  - mapnik3
   - python-cairo
   - python-gtk (for pango)
 
 * to run the website
- - Django (1.3-1.5) 
- - django-localeurl 
+ - SQLAlchemy >= 1.0.8
+ - GeomAlchemy
+ - cherrypy 
  - python-markdown 
 
 Translation Help Wanted
@@ -38,4 +39,4 @@ Copyright
 
 All source code is available under a GPL license. 
 
-The style file, HTML pages (except javascript) and images, are public domain ''where they are the work of Sarah Hoffman''. Attribution would be appreciated but is not necessary. See READMEs in the subdirectories for details.
+The style file, HTML pages (except javascript) and images, are public domain ''where they are the work of Sarah Hoffmann''. Attribution would be appreciated but is not necessary. See READMEs in the subdirectories for details.
