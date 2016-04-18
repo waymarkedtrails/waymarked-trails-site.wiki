@@ -1,5 +1,5 @@
 Waymarked Trails (WT) is a web application built on mostly standard UNIX
-server applications (Linux, Apache, PostgreSQL, Python, Django). This guide should be pretty thorough, and is based on an installation on [Debian](http://www.debian.org/) Wheezy.
+server applications (Linux, Apache, PostgreSQL, Python, Django). This guide should be pretty thorough, and is based on an installation on [Debian](http://www.debian.org/) Jessie.
 
 You should update your system package repository
 information before starting installation with `sudo apt-get update`.
@@ -8,23 +8,11 @@ This guide is made for setting up one theme (hiking), you'll have to repeat some
 
 ## Hardware requirements
 
-Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. For the whole suite to work you will need a newer fast processor, fast disk with hundreds of GB of capacity and several GB RAM. However, if you have time to wait for a database import, and do not need to create your own tiles a small server slice or older computer will do.
-
-## General Debian / Linux server setup
-
-  1. [Linode getting started](http://library.linode.com/getting-started)
-  2. [Debian Linode security stack script](http://www.linode.com/stackscripts/view/?StackScriptID=165)
-  3. [Debian security guide](http://www.debian.org/doc/manuals/securing-debian-howto)
-  4. [Set up firewall](http://wiki.debian.org/iptables)
-  5. [Django, Apache and mod_wsgi on Debian 6 (Squeeze)](http://library.linode.com/frameworks/django-apache-mod-wsgi/debian-6-squeeze)
+Waymarked Trails is made to work with very high amounts of data, depending on how big an area you want to cover. The site currently is run on a server with 64 RAM and needs around 160 GB hard disk space. However, if you have time to wait for a database import, and do not need to create your own tiles a small server slice or older computer will do.
 
 ## Install required software
 
-(FIXME: Install with pip install -r requirements.txt from requirements page, perhaps shorten install section in general by also doing one apt-get install?)
-
-    sudo apt-get install osmosis git
-
-Osmosis is used to convert the OpenStreetMap database dump and to facilitate subsequent updating.
+    sudo apt-get install git
 
 Waymarked Trails needs to be downloaded with git.
 You only need to install ‘git’, no other packages are needed. You might
@@ -34,42 +22,43 @@ your changes. In that case, the [Github guide](http://help.github.com/linux-set-
 is good for setting up git. Do the “Set up SSH keys” and “Set up your info”
 parts and the part on how to make a fork.
 
-### Python and Django
+### Python with SQLAlchemy and cherrypy
 
 #### Python
 
-Python is the scripting language used to run Django. The base Python package
-will already be installed, but we need the ‘pip’ tool to install the latest
-Django version, and some extras needed further on.
+Waymarkedtrails is mostly written in Python. Note that Python 3 is required,
+older versions will not work. You need to install the Python base packages
+from Debian and in addition some modules in their latest version using
+the 'pip' tool.
 
 Install required python tools:
 
-    sudo apt-get install python-pip python-docutils python-dev python-yaml python-shapely python-numpy python-cairo python-gtk2
+    sudo apt-get install python3 python3-psycopg2 python3-shapely python3-pip python3-cairo python3-gi python3-gi-cairo python3-gdal python3-scipy python3-yaml
 
-(python-dev is needed by psycopg2 to be installed later on, python-yaml is used for the help pages, python-shapely, python-numpy and python-cairo are required by osgende which we install further on).
+(python-yaml is used for the help pages, python-shapely, python-numpy and python-cairo are required by osgende which we install further on).
 
-#### Django
+#### SQLAlchemy and cherrypy
 
-Django is the web framework used for serving the web pages. We also need Markdown for an easy-to-write, easy-to-read lightweight markup language used in Django to format text and make links, and
-[django-assets](https://github.com/miracle2k/django-assets)/[webassets](https://github.com/miracle2k/webassets) as well as [yuicompressor](http://yui.github.com/yuicompressor/) which allows to compress JavaScript and CSS into a more compact format.
+SQLAlchemy is an SQL toolkit. Waymarkedtrails uses the core implementation extensively
+to create and format SQL queries and access the database.
 
-Install Django:
-
-    sudo apt-get install python-django gettext
-
-gettext is used by django for translation, and should have been a dependency of django, but for now we need to install it manually.
+Cherrypy is a slim WSGI websever framework that serves the API. In addition, Jinja2 is
+used to format the HTML pages and [webassets](https://github.com/miracle2k/webassets)
+allows to compress JavaScript and CSS into a more compact format. Finally, Babel
+is responsible for translation of the website.
 
 Install add-ons:
 
-    sudo pip install markdown django-mobile django-assets yuicompressor
-
+    sudo pip3 install SQLAlchemy==1.0.8 GeoAlchemy2==0.2.5 SQLAlchemy-Utils CherryPy==3.8.0 Babel==2.2.0 Jinja2==2.8 Markdown==2.5.1 webassets==0.11.1 cssutils==1.0.1
+    
 ### osgende
 
-osgende is a collection of Python scripts used to process OSM data both when importing the data to postgresql and when Django presents the data. You will need to install the scripts globally, but also keep the installation directory for later in the install process.
+osgende is a collection of Python scripts used to process OSM data both when importing the data to postgresql and when cherrypy presents the data. You will need to install the scripts globally.
 
 Install latest version of osgende:
 
     git clone --depth=1 https://github.com/lonvia/osgende.git
+    cd osgende
     sudo pip install osgende/
 
 ### PostgreSQL and add-ons
@@ -80,23 +69,14 @@ with osgende. [Make sure your environment is UTF-8](http://siddhi.blogspot.no/20
 
 Install PostgreSQL:
 
-    sudo apt-get install postgresql libgeos-dev postgresql-9.1-postgis postgresql-contrib libpq-dev
+    sudo apt-get install postgresql postgresql-9.4-postgis postgresql-contrib
 
-(Most of the extra packages are needed to make PostgreSQL "geoaware" and/or are requirements for software to be installed.)
-
-Install latest psycopg2:
-
-    sudo pip install psycopg2
-
-[Update paths to all system libraries](http://stackoverflow.com/questions/6850500/postgis-installation-
-type-geometry-does-not-exist):
-
-    sudo ldconfig
+(Most of the extra packages are needed to make PostgreSQL "geoaware".)
 
 ## Install Waymarked Trails
 
 Now we have prepared all the dependencies for WT and can download the code for Waymarked Trails itself.
-For testing and debugging you can clone the git repository into an arbitrary directory and test with the django development web server. For a production machine you'd probably want to use an Apache server. Here, we first test with the django server, and then set up Apache. In this guide we install to the home directory for testing, thus our WT install path will be `~/waymarked-trails-site`.
+For testing and debugging you can clone the git repository into an arbitrary directory and test with the cherrypy development web server. For a production machine you'd probably want to use an Apache server. Here, we first test with the cherrypy server, and then set up Apache. In this guide we install to the home directory for testing, thus our WT install path will be `~/waymarked-trails-site`.
 
 Download Waymarked Trails:
 
@@ -104,70 +84,56 @@ Download Waymarked Trails:
     
 Django-assets that we installed earlier requires its own cache directory. You can easily make it yourself and give apache ownership with:
 
-    cd ~/waymarked-trails-site/static
+    cd ~/waymarked-trails-site/frontend/static
     mkdir .webassets-cache
     chown www-data:www-data .webassets-cache
-
-Or you can set other [cache options for django-assets](http://elsdoerfer.name/docs/django-assets/settings.html#django_assets.settings.ASSETS_CACHE).
 
 ### Set up the database
 
 We are calling the database "planet", but you can name your database as you want, for example based on coverage area.
 
-You will need two different users for PostgreSQL. The first needs superuser rights and is responsible for creating and updating the database. Normally, this should be your user login. The second user is used by apache/django to access the database in read-only mode.
+You will need two different users for PostgreSQL. The first needs superuser rights and is responsible for creating and updating the database. Normally, this should be your user login. The second user is used by apache/cherrypy to access the database in read-only mode.
 
 Create both users for PostgreSQL:
 
     sudo su postgres
-    createuser osm
+    createuser www-data
     createuser -s [you]
     exit
 
-(FIXME: Should probably use `createuser -S` for osm, or even be more specific to avoid interactive role questions.)
+(FIXME: Should probably use `createuser -S` for www-data, or even be more specific to avoid interactive role questions.)
 
-You can set up a password for the osm user, to make your DB more secure. Here we set it up in a way that all users can access the DB as this user, which is okay because it has very limited rights anyway and our database is not accessible from the outside. Edit pg_hba.conf:
+You can set up a password for the osm user, to make your DB more secure. Here we set it up in a way that all users can access the DB as this user, which is okay because it has very limited rights anyway and our database is not accessible from the outside. 
 
-    sudo nano /etc/postgresql/9.1/main/pg_hba.conf
-    
-And add _before_ `local    all        all    peer`:
-
-    # osm access
-    local   all             osm                                     trust
-    host    all             osm             127.0.0.1/32            trust
-
-Restart PostgreSQL to take into account access changes:
-
-    sudo service postgresql restart
-
-Get the planet.osm or an extract for your area from [one of the mirrors](http://wiki.openstreetmap.org/wiki/Planet.osm) (you can get the .pbf version, but will then have to convert it to XML using osmosis. Output can be piped directly):
+Get the planet.osm.pbf or an extract for your area from [one of the mirrors](http://wiki.openstreetmap.org/wiki/Planet.osm):
 
     wget [URL]
 
-Import planet/excerpt using osgende:
+Import planet/excerpt and set up a few additional indices and rights:
 
-If you have a PBF file, import with:
+    cd ~/waymarked-trails-site
+    ./makedb.py -j 4 -f [your_download.pbf] db import
+    ./makedb.py db prepare
 
-    osmosis --read-pbf file=[your_download.pbf] --write-xml file=- | osgende-import -d planet -ci -t /tmp
+Next you will need a country table. You should use the precomputed country tables from
+the Nominatim project like this:
 
-From osmosis 0.41 you can speed up the .pbf import by using `--read-pbf-fast` with `workers=4` according to how many processor cores you have available on your hardware.
+    cd  /tmp
+    git clone -n https://github.com/twain47/Nominatim --depth 1
+    cd Nominatim
+    git checkout HEAD data/country_osm_grid.sql
 
-If you have XML (.osm) input then do:
-
-    osgende-import -d planet -ci -t /tmp [your_download.osm]
-
-Next set up a few additional indices and rights:
-
-    cd ~/waymarked-trails-site/db
-    psql -v ON_ERROR_STOP=1 -d planet -f sql/prepare_indices.sql
-    psql -d planet -c 'GRANT SELECT ON relations, ways, nodes, relation_members, spatial_ref_sys TO osm'
+    psql -d planet -c "DROP table IF EXISTS country_osm_grid"
+    psql -d planet -f data/country_osm_grid.sql
+    psql -d planet -c "ALTER TABLE country_osm_grid ADD COLUMN geom geometry(Geometry,3857)"
+    psql -d planet -c "UPDATE country_osm_grid SET geom=ST_Transform(geometry, 3857)"
+    psql -d planet -c "ALTER TABLE country_osm_grid DROP COLUMN geometry"
 
 Create the derived tables:
 
-    cd ~/waymarked-trails-site/db/src
-    PYTHONPATH=. python makedb.py -d planet -U osm admin create
-    PYTHONPATH=. python makedb.py -d planet -U osm hiking create
-    PYTHONPATH=. python makedb.py -d planet admin import
-    PYTHONPATH=. python makedb.py -d planet -j 4 hiking import
+    cd ~/waymarked-trails-site
+    ./makedb.py hiking create
+    ./makedb.py -j 4 hiking import
 
 The "-j" option on the last command specifies number of threads, which you should adjust to the number of processor cores available to you. You may list your number of cores with `grep processor /proc/cpuinfo | wc -l`
 
