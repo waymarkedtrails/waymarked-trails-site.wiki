@@ -26,8 +26,3 @@ Finally you need to add the result files to a virtual file:
     gdalbuildvrt DEM.vrt *.tif
 
 The vrt files together with all the tif files should reside in the same directory and the vrt file needs to be referenced from the ELEVATION_PROFILE_DEM setting. 
-
-## Caching
-All elevation profiles are cached to file by default. You can set the caching directory by changing CACHES in siteconfig. When updating the database all changed relations triggers a delete of the cache for this relation. However, you might need to set the correct permissions on the cache directory so the user you use to update the database can delete from the cache directory. 
-
-Caching can also be set to something [other](https://docs.djangoproject.com/en/dev/topics/cache/#setting-up-the-cache) than file based caching. 
