@@ -17,7 +17,7 @@ Waymarked Trails is made to work with very high amounts of data, depending on ho
 
 Waymarked Trails needs to be downloaded with git. You only need to install ‘git’, no other packages are needed. You might also want to go on and make a fork of Waymarked Trails where you work on your changes. In that case, the [Github guide](http://help.github.com/linux-set-up-git/#_set_up_ssh_keys) is good for setting up git. Do the “Set up SSH keys” and “Set up your info” parts and the part on how to make a fork.
 
-### Python with SQLAlchemy and cherrypy
+### Python with SQLAlchemy and CherryPy
 
 Waymarkedtrails is mostly written in Python. Note that Python 3 is required, older versions will not work. You need to install the Python base packages from Debian and in addition some modules in their latest version using the 'pip' tool.
 
@@ -27,21 +27,23 @@ Waymarkedtrails is mostly written in Python. Note that Python 3 is required, old
 
 SQLAlchemy is an SQL toolkit. Waymarkedtrails uses the core implementation extensively to create and format SQL queries and access the database.
 
-Cherrypy is a slim WSGI websever framework that serves the API. In addition, Jinja2 is used to format the HTML pages and [webassets](https://github.com/miracle2k/webassets) allows to compress JavaScript and CSS into a more compact format. Finally, Babel is responsible for translation of the website.
+CherryPy is a slim WSGI websever framework that serves the API. In addition, Jinja2 is used to format the HTML pages and [webassets](https://github.com/miracle2k/webassets) allows to compress JavaScript and CSS into a more compact format. Finally, Babel is responsible for translation of the website.
 
 Install add-ons:
 
     sudo pip3 install SQLAlchemy==1.0.8 GeoAlchemy2==0.2.5 SQLAlchemy-Utils CherryPy==3.8.0 Babel==2.2.0 Jinja2==2.8 Markdown==2.5.1 webassets==0.11.1 cssutils==1.0.1
 
-### osgende
+### osgende and pyosmium
 
-osgende is a collection of Python scripts used to process OSM data both when importing the data to postgresql and when cherrypy presents the data. You will need to install the scripts globally.
+osgende is a collection of Python scripts used to process OSM data both when importing the data to postgresql and when CherryPy presents the data. You will need to install the scripts globally.
 
 Install latest version of osgende:
 
     git clone --depth=1 https://github.com/lonvia/osgende.git
-    cd osgende
-    sudo pip install osgende/
+    sudo pip3 install osgende/
+
+Install pyosmium (from [jessie-backports](https://backports.debian.org/Instructions/)):
+    sudo apt-get install python3-pyosmium
 
 ### PostgreSQL and add-ons
 
@@ -57,7 +59,7 @@ Install PostgreSQL:
 
 We are calling the database "planet", but you can name your database as you want, for example based on coverage area.
 
-You will need two different users for PostgreSQL. The first needs superuser rights and is responsible for creating and updating the database. Normally, this should be your user login. The second user is used by apache/cherrypy to access the database in read-only mode.
+You will need two different users for PostgreSQL. The first needs superuser rights and is responsible for creating and updating the database. Normally, this should be your user login. The second user is used by apache/CherryPy to access the database in read-only mode.
 
 Create both users for PostgreSQL:
 
