@@ -21,7 +21,7 @@ Waymarked Trails needs to be downloaded with git. You only need to install ‘gi
 
 Waymarkedtrails is mostly written in Python. Note that Python 3 is required, older versions will not work. You need to install the Python base packages from Debian and in addition some modules in their latest version using the 'pip' tool.
 
-    sudo apt-get install python3 python3-psycopg2 python3-shapely python3-pip python3-cairo python3-gi python3-gi-cairo python3-gdal python3-scipy python3-yaml
+    sudo apt-get install python3 python3-psycopg2 python3-shapely python3-pip python3-cairo python3-gi python3-gi-cairo gir1.2-pango-1.0 gir1.2-rsvg-2.0 python3-gdal python3-scipy python3-yaml
 
 (python-yaml is used for the help pages, python-shapely, python-numpy and python-cairo are required by osgende which we install further on).
 
@@ -72,13 +72,24 @@ Create both users for PostgreSQL:
 
 You can set up a password for the osm user, to make your DB more secure. Here we set it up in a way that all users can access the DB as this user, which is okay because it has very limited rights anyway and our database is not accessible from the outside.
 
+Edit pg_hba.conf:
+
+    sudo nano /etc/postgresql/9.4/main/pg_hba.conf
+
+And add before local all all peer:
+
+    # osm access
+    local   all             osm                                     trust
+    host    all             osm             127.0.0.1/32            trust
+
+Restart PostgreSQL to take into account access changes:
+
+    sudo service postgresql restart
+
+
 Get the planet.osm.pbf or an extract for your area from [one of the mirrors](http://wiki.openstreetmap.org/wiki/Planet.osm):
 
-    wget [URL]
-
-Import pbf dump into the database using ogende:
-
-    osgende-import -c -d planet [your_download.pbf] -n ~/wt_nodestore
+    wget [URL/planet/osm.pbf]
 
 ## Install Waymarked Trails
 
@@ -93,10 +104,12 @@ Update the default settings by creating a new file `config/local.py`
     TILE_CACHE = ''
     TILE_BASE_URL = 'http://tile.waymarkedtrails.org'
     MEDIA_URL = 'http://static.waymarkedtrails.org/'
+    DB_USER = [you]
 
-Next you need to create some PostgreSql-Indices:
+Next you can import the pbf into a new database and create some PostgreSql-Indices:
 
-    python3 makedb.py -d osm db prepare
+    ./makedb.py -j 4 -f [dump.pbf] db import
+    ./makedb.py db prepare
 
 And you will need a country table. You should use the precomputed country tables from the Nominatim project like this:
 
@@ -111,16 +124,17 @@ And you will need a country table. You should use the precomputed country tables
     psql -d planet -c "UPDATE country_osm_grid SET geom=ST_Transform(geometry, 3857)"
     psql -d planet -c "ALTER TABLE country_osm_grid DROP COLUMN geometry"
 
-While you are not using the replication service, the status table was not created so we do that now:
-
-    psql -d planet
-    create table "status" ("part" character varying, "date" timestamp with time zone, "sequence" integer);
-
 And finally we can create the WaymarkedTrails tables in the database:
 
     cd ~/waymarked-trails-site
-    python3 makedb.py -d osm hiking create
-    python3 makedb.py -d osm hiking import
+    ./makedb.py hiking create
+    ./makedb.py hiking import
+
+Test the frontend:
+
+    WMT_CONFIG=hiking ./frontend.py
+
+Now you can access the test site at http://localhost:8080/
 
 ## Apache web server for static files
 TODO continue
