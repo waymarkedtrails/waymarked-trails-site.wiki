@@ -43,6 +43,7 @@ Install latest version of osgende:
     sudo pip3 install osgende/
 
 Install pyosmium (from [jessie-backports](https://backports.debian.org/Instructions/)):
+
     sudo apt-get install python3-pyosmium
 
 ### PostgreSQL and add-ons
@@ -105,8 +106,10 @@ Update the default settings by creating a new file `config/local.py`
     TILE_BASE_URL = 'http://tile.waymarkedtrails.org'
     MEDIA_URL = 'http://static.waymarkedtrails.org/'
     DB_USER = [you]
+    DB_NODESTORE = '/home/[you]/nodestore'
 
-Next you can import the pbf into a new database and create some PostgreSql-Indices:
+The nodestore is created as file of 32GB size.
+Next you can import the pbf into a new database and create the PostgreSql-Indices:
 
     ./makedb.py -j 4 -f [dump.pbf] db import
     ./makedb.py db prepare
