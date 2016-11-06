@@ -100,7 +100,7 @@ Download Waymarked Trails:
 
     git clone https://github.com/lonvia/waymarked-trails-site.git
 
-Update the default settings by creating a new file `config/local.py`
+Override the default settings by creating a new file `config/local.py` and let the static files and PNG tiles be served by waymarkedtrails.org for the first test:
 
     TILE_CACHE = ''
     TILE_BASE_URL = 'http://tile.waymarkedtrails.org'
@@ -137,16 +137,16 @@ Test the frontend:
 
     WMT_CONFIG=hiking ./frontend.py
 
-Now you can access the test site at http://localhost:8080/
+Now you can access the test site at `http://localhost:8080/` and see the route details from your own installation.
 
 ## Apache web server for static files
-TODO continue
+TODO: For production only?!
 
 ## Render your own tiles
 TODO
 
-## Updates
-If you have everything running so far, importing diffs into the database using osgende and updating the route tables using makedb.py can be left to you as an easy exercise.
+## Update OpenStreetMap Data
+If you have everything running so far, importing diffs into the database and updating the route tables is easy: You can configure the replication url to an mirror that has diffs for your extracted area and run `./makedb.py db update` followed by `./makedb.py hiking update`.
 
 ## Elevation profile
 
