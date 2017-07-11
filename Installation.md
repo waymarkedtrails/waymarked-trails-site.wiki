@@ -117,12 +117,11 @@ Next you can import the pbf into a new database and create the PostgreSql-Indice
 And you will need a country table. You should use the precomputed country tables from the Nominatim project like this:
 
     cd  /tmp
-    git clone -n https://github.com/twain47/Nominatim --depth 1
-    cd Nominatim
-    git checkout HEAD data/country_osm_grid.sql
+    wget http://www.nominatim.org/data/country_grid.sql.gz
+    gunzip country_grid.sql.gz
     
     psql -d planet -c "DROP table IF EXISTS country_osm_grid"
-    psql -d planet -f data/country_osm_grid.sql
+    psql -d planet -f country_osm_grid.sql
     psql -d planet -c "ALTER TABLE country_osm_grid ADD COLUMN geom geometry(Geometry,3857)"
     psql -d planet -c "UPDATE country_osm_grid SET geom=ST_Transform(geometry, 3857)"
     psql -d planet -c "ALTER TABLE country_osm_grid DROP COLUMN geometry"
