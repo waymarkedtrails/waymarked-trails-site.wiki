@@ -121,7 +121,7 @@ And you will need a country table. You should use the precomputed country tables
     gunzip country_grid.sql.gz
     
     psql -d planet -c "DROP table IF EXISTS country_osm_grid"
-    psql -d planet -f country_osm_grid.sql
+    psql -d planet -f country_grid.sql
     psql -d planet -c "ALTER TABLE country_osm_grid ADD COLUMN geom geometry(Geometry,3857)"
     psql -d planet -c "UPDATE country_osm_grid SET geom=ST_Transform(geometry, 3857)"
     psql -d planet -c "ALTER TABLE country_osm_grid DROP COLUMN geometry"
