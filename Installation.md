@@ -116,15 +116,8 @@ Next you can import the pbf into a new database and create the PostgreSql-Indice
 
 And you will need a country table. You should use the precomputed country tables from the Nominatim project like this:
 
-    cd  /tmp
-    wget http://www.nominatim.org/data/country_grid.sql.gz
-    gunzip country_grid.sql.gz
-    
-    psql -d planet -c "DROP table IF EXISTS country_osm_grid"
-    psql -d planet -f country_grid.sql
-    psql -d planet -c "ALTER TABLE country_osm_grid ADD COLUMN geom geometry(Geometry,3857)"
-    psql -d planet -c "UPDATE country_osm_grid SET geom=ST_Transform(geometry, 3857)"
-    psql -d planet -c "ALTER TABLE country_osm_grid DROP COLUMN geometry"
+    curl http://www.nominatim.org/data/country_grid.sql.gz | zcat | psql -d planet
+    psql -d planet -c "ALTER TABLE country_osm_grid ADD COLUMN geom geometry(Geometry,3857); UPDATE country_osm_grid SET geom=ST_Transform(geometry, 3857); ALTER TABLE country_osm_grid DROP COLUMN geometry"
 
 And finally we can create the WaymarkedTrails tables in the database:
 
