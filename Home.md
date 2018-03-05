@@ -28,6 +28,7 @@ In order to install the route maps locally you need:
  - GeomAlchemy
  - cherrypy 
  - python-markdown 
+ - python-slugify
 
 Translation Help Wanted
 -----------------------
