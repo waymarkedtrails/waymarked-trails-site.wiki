@@ -1,4 +1,4 @@
-To show elevation profiles in Waymarked Trails you need a digital elevation model (DEM). Near global DEMs with a useful resolution and accuracy are SRTM and [ASTER](http://www.gdem.aster.ersdac.or.jp/search.jsp). In following we assume you use geoTIFF files from ASTER.
+To show elevation profiles in Waymarked Trails you need a digital elevation model (DEM). Near global DEMs with a useful resolution and accuracy are [SRTM](https://www2.jpl.nasa.gov/srtm/) and [ASTER](https://asterweb.jpl.nasa.gov/gdem.asp). In following we assume you use geoTIFF files from ASTER.
 
 ## Settings
 The elevation profile is turned off by default. If you want to add it you need to set `SHOW_ELEV_PROFILE` to `True` in `config/siteconfig.py`.
